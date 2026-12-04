@@ -1,271 +1,530 @@
 
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REAL LIFE CHALLENGE</title>
+<title>AI & IT Logic Battle</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 *{box-sizing:border-box}
 body{
- margin:0;font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#10152d,#202c52);
- color:white;min-height:100vh;
- display:flex;align-items:center;justify-content:center;padding:20px
+ margin:0;min-height:100vh;padding:22px;
+ font-family:Inter,Arial,sans-serif;color:#fff;
+ background:radial-gradient(circle at 15% 10%,#263b70,transparent 35%),
+ radial-gradient(circle at 90% 85%,#43266c,transparent 35%),#090e1e;
+ display:flex;align-items:center;justify-content:center
 }
-.app{width:100%;max-width:750px}
-.card{
- background:#fff;color:#17213d;border-radius:25px;
- padding:30px;box-shadow:0 20px 60px #0005
+.app{width:100%;max-width:850px}
+.panel{
+ background:#111a30;border:1px solid #293959;
+ border-radius:25px;padding:30px;
+ box-shadow:0 25px 80px #0007
 }
-.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.tag{background:#edf0ff;color:#3949ab;padding:9px 14px;border-radius:30px;font-weight:bold}
-h1{font-size:34px;margin:20px 0 10px}
-.subtitle{color:#69738e;line-height:1.6}
-.btn{
- border:0;border-radius:14px;padding:15px 20px;
- background:#5b5ce2;color:white;font-weight:bold;
- font-size:16px;cursor:pointer;width:100%;margin-top:15px
-}
-.btn:hover{filter:brightness(1.08)}
-.progress{height:9px;background:#e9ebf5;border-radius:20px;margin:20px 0;overflow:hidden}
-.progress div{height:100%;background:#5b5ce2;width:0%;transition:.3s}
-.question{font-size:24px;line-height:1.4;font-weight:bold;margin:24px 0}
-.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.option{
- border:2px solid #e5e8f2;border-radius:15px;padding:16px;
- font-size:16px;font-weight:bold;text-align:left;
- background:white;color:#202b49;cursor:pointer;min-height:65px
-}
-.option:hover:not(:disabled){border-color:#5b5ce2;background:#f3f3ff}
-.option:disabled{cursor:default}
-.option.correct{border-color:#16a36a;background:#e7f8ef;color:#087a4b}
-.option.wrong{border-color:#e04d59;background:#fff0f1;color:#bd2835}
-.timer{font-size:20px;font-weight:bold;color:#e05252}
-.feedback{font-weight:bold;font-size:20px;text-align:center;margin-top:20px;min-height:28px}
-.hidden{display:none}
 .center{text-align:center}
-.big{font-size:60px;margin:10px}
-.score{font-size:50px;font-weight:900;color:#5b5ce2}
-.small{color:#75809a;font-size:14px}
-@media(max-width:520px){
- .card{padding:22px}
- h1{font-size:27px}
- .question{font-size:20px}
+.logo{
+ width:90px;height:90px;border-radius:25px;
+ display:grid;place-items:center;margin:0 auto 20px;
+ font-size:45px;background:linear-gradient(135deg,#675cff,#00c8ff);
+ box-shadow:0 10px 35px #5755ff55
+}
+h1{font-size:clamp(30px,6vw,49px);line-height:1.1;margin:15px 0}
+.gradient{
+ background:linear-gradient(90deg,#8c83ff,#37d9ff);
+ -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.subtitle{color:#aab8d3;line-height:1.7}
+.tag{
+ display:inline-block;padding:8px 13px;border-radius:30px;
+ background:#222f4b;color:#9faeff;font-size:12px;font-weight:800;
+ letter-spacing:1px
+}
+.features{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin:25px 0;text-align:left
+}
+.feature{
+ padding:15px;background:#192641;border:1px solid #2b3b5b;
+ border-radius:14px;color:#d9e4fa;font-size:14px
+}
+.btn{
+ width:100%;padding:17px;border:0;border-radius:14px;
+ background:linear-gradient(90deg,#655bff,#287cff);
+ color:white;font-size:16px;font-weight:800;
+ cursor:pointer;margin-top:16px
+}
+.btn:hover{filter:brightness(1.15)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.top{
+ display:flex;justify-content:space-between;
+ gap:10px;flex-wrap:wrap;align-items:center
+}
+.stat{
+ padding:10px 14px;border-radius:12px;
+ background:#1c2a45;color:#dce7ff;font-size:13px;font-weight:700
+}
+.progress{height:8px;background:#273550;border-radius:20px;margin:22px 0;overflow:hidden}
+.progress div{
+ height:100%;width:0%;
+ background:linear-gradient(90deg,#655bff,#27d7ff);transition:.3s
+}
+.category{color:#7f91ff;font-size:12px;font-weight:800;letter-spacing:1.5px}
+.question{
+ font-size:clamp(20px,4vw,27px);line-height:1.5;
+ font-weight:800;margin:18px 0 23px
+}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.option{
+ min-height:76px;padding:16px;border-radius:15px;
+ background:#1a2944;color:#edf3ff;border:2px solid #304260;
+ font-size:15px;font-weight:600;text-align:left;cursor:pointer;
+ transition:.2s
+}
+.option:hover:not(:disabled){border-color:#7770ff;background:#26365a;transform:translateY(-2px)}
+.option:disabled{cursor:default;opacity:1}
+.option.selected{border-color:#8c8aff;background:#34345d}
+.letter{
+ display:inline-grid;place-items:center;width:28px;height:28px;
+ border-radius:8px;background:#354568;margin-right:9px;
+ font-size:12px;color:#fff
+}
+.feedback{
+ min-height:28px;text-align:center;margin-top:20px;
+ font-size:17px;font-weight:800
+}
+.timer{color:#ffca65}
+.timer.danger{color:#ff6477}
+.hidden{display:none!important}
+.result-score{font-size:65px;font-weight:900;color:#8b83ff;margin:15px}
+.result-box{background:#1a2944;border-radius:17px;padding:18px;margin:20px 0}
+.small{font-size:12px;color:#8e9fbd;line-height:1.6}
+@media(max-width:560px){
+ body{padding:12px}
+ .panel{padding:21px}
  .options{grid-template-columns:1fr}
+ .features{grid-template-columns:1fr 1fr}
+ .option{min-height:62px}
 }
 </style>
 </head>
 <body>
 <div class="app">
- <div class="card" id="start">
-  <div class="center">
-   <div class="big">🧠⚡</div>
-   <div class="tag">5–6-SINF O‘QUVCHILARI UCHUN</div>
-   <h1>REAL LIFE<br>CHALLENGE</h1>
-   <p class="subtitle">Hayotiy vaziyatlarda qanchalik aqlli, tezkor va topqir ekaningni sinab ko‘r!</p>
-   <p>🎯 20 ta savol</p>
-   <p>⏱ Har bir savolga 25 soniya</p>
-   <p>🏆 Har bir to‘g‘ri javob uchun 10 ball</p>
-   <p>🤫 To‘g‘ri javoblar test davomida ko‘rsatilmaydi</p>
-   <button class="btn" onclick="begin()">BOSHLASH 🚀</button>
-  </div>
- </div>
 
- <div class="card hidden" id="game">
-  <div class="top">
-   <span class="tag" id="counter">1 / 20</span>
-   <span class="tag">⭐ <span id="score">0</span> ball</span>
-   <span class="timer">⏱ <span id="time">25</span>s</span>
-  </div>
-  <div class="progress"><div id="bar"></div></div>
-  <div class="question" id="question"></div>
-  <div class="options" id="options"></div>
-  <div class="feedback" id="feedback"></div>
-  <button class="btn hidden" id="next" onclick="nextQuestion()">KEYINGI SAVOL →</button>
+<!-- START -->
+<section class="panel center" id="start">
+ <div class="logo">🤖</div>
+ <div class="tag">UNIONE SCHOOL • IT FACULTY</div>
+ <h1><span class="gradient">AI & IT</span><br>LOGIC BATTLE</h1>
+ <p class="subtitle">
+  Готов проверить свой интеллект?<br>
+  Решай задачи, думай логически и исследуй мир технологий!
+ </p>
+ <div class="features">
+  <div class="feature">🧠 50 интересных вопросов</div>
+  <div class="feature">⏱ 25 секунд на вопрос</div>
+  <div class="feature">🤖 Искусственный интеллект</div>
+  <div class="feature">💻 IT и программирование</div>
+  <div class="feature">🔐 Кибербезопасность</div>
+  <div class="feature">🏆 Максимум 500 баллов</div>
  </div>
+ <p class="small">Для учеников 5–6 классов • Уровень: от простого до сложного</p>
+ <button class="btn" onclick="startGame()">НАЧАТЬ ТЕСТ 🚀</button>
+</section>
 
- <div class="card hidden center" id="result">
-  <div class="big">🏆</div>
-  <h1>CHALLENGE YAKUNLANDI!</h1>
-  <p class="subtitle">Sening natijang:</p>
-  <div class="score" id="finalScore">0</div>
-  <p id="message"></p>
-  <p class="small" id="correctCount"></p>
-  <button class="btn" onclick="restart()">QAYTA O‘YNASH 🔄</button>
+<!-- GAME -->
+<section class="panel hidden" id="game">
+ <div class="top">
+  <div class="stat">ВОПРОС <span id="number">1</span> / 50</div>
+  <div class="stat">⭐ <span id="score">0</span> баллов</div>
+  <div class="stat timer" id="timerBox">⏱ <span id="time">25</span> сек.</div>
  </div>
+ <div class="progress"><div id="progress"></div></div>
+ <div class="category" id="category">LOGIC</div>
+ <div class="question" id="question"></div>
+ <div class="options" id="options"></div>
+ <div class="feedback" id="feedback"></div>
+ <button class="btn hidden" id="next" onclick="nextQuestion()">СЛЕДУЮЩИЙ ВОПРОС →</button>
+</section>
+
+<!-- RESULT -->
+<section class="panel center hidden" id="result">
+ <div class="logo">🏆</div>
+ <div class="tag">ТЕСТ ЗАВЕРШЁН</div>
+ <h1><span class="gradient">ТВОЙ РЕЗУЛЬТАТ</span></h1>
+ <div class="result-score" id="finalScore">0</div>
+ <div class="result-box">
+  <h2 id="level"></h2>
+  <p id="message" class="subtitle"></p>
+  <p id="correctCount"></p>
+ </div>
+ <p class="small">Правильные ответы не показываются. Продолжай учиться и развивать своё мышление!</p>
+ <button class="btn" onclick="restart()">ПОПРОБОВАТЬ СНОВА 🔄</button>
+</section>
+
 </div>
 
 <script>
-const questions=[
+const questions = [
 {
- q:"Do‘konga 20 000 so‘m bilan kirding. 7 500 so‘mlik mahsulot olding. Sotuvchi senga qancha qaytim berishi kerak?",
- a:["10 000 so‘m","12 500 so‘m","13 500 so‘m","14 500 so‘m"],c:1
+cat:"🧠 ЛОГИКА",
+q:"У робота 4 колеса. Одно колесо сломалось. Сколько колёс осталось у робота?",
+a:["2","3","4","5"],c:1
 },
 {
- q:"Avtobusda 10 kishi bor edi. Birinchi bekatda 3 kishi tushdi, 5 kishi chiqdi. Endi avtobusda nechta yo‘lovchi bor?",
- a:["8","12","15","18"],c:1
+cat:"💻 КОМПЬЮТЕР",
+q:"Что произойдёт, если выключить компьютер во время сохранения файла?",
+a:["Файл может повредиться","Компьютер станет быстрее","Файл автоматически распечатается","Ничего никогда не произойдёт"],c:0
 },
 {
- q:"Telefoning quvvati 20%. Har soatda 10% quvvat sarflansa, 2 soatdan keyin necha foiz qoladi?",
- a:["5%","0%","10%","15%"],c:1
+cat:"🤖 ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ",
+q:"Что лучше всего описывает искусственный интеллект?",
+a:["Обычный калькулятор","Система, которая выполняет задачи, требующие интеллектуальной обработки","Только робот с руками и ногами","Любая компьютерная игра"],c:1
 },
 {
- q:"Sinfda 30 o‘quvchi bor. Ularning yarmi futbolni yoqtiradi. Futbolni yoqtirmaydiganlar nechta?",
- a:["10","12","15","20"],c:2
+cat:"🔢 АЛГОРИТМЫ",
+q:"Робот выполняет команды: шаг вперёд, шаг вперёд, поворот направо. Сколько шагов он сделал?",
+a:["1","2","3","4"],c:1
 },
 {
- q:"Soat 14:45 da dars boshlandi. Dars 45 daqiqa davom etdi. Dars qachon tugaydi?",
- a:["15:15","15:30","15:45","16:00"],c:1
+cat:"🌐 ИНТЕРНЕТ",
+q:"Какой пароль безопаснее?",
+a:["123456","password","qwerty","T9#mP2!zL8"],c:3
 },
 {
- q:"Sen poygada ikkinchi o‘rindagi yuguruvchini quvib o‘tding. Endi nechanchi o‘rindasan?",
- a:["Birinchi","Ikkinchi","Uchinchi","To‘rtinchi"],c:1
+cat:"🧠 ЛОГИКА",
+q:"Продолжи последовательность: 2, 4, 8, 16, ...",
+a:["18","24","32","36"],c:2
 },
 {
- q:"Bir oilada 4 ta qiz bor. Har bir qizning bittadan akasi bor. Oilada jami nechta farzand bor?",
- a:["4","5","8","9"],c:1
+cat:"🤖 ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ",
+q:"Ты показываешь AI 100 фотографий кошек. Что он может научиться делать?",
+a:["Готовить еду","Распознавать кошек на новых фотографиях","Ремонтировать компьютер","Заряжать телефон"],c:1
 },
 {
- q:"Xonada 3 ta chiroq va tashqarida ularni boshqaradigan 3 ta kalit bor. Xonaga faqat bir marta kirish mumkin. Qaysi usul bilan kalitlarni chiroqlarga moslashtirish mumkin?",
- a:["Faqat taxmin qilish","Chiroqlarni sindirish","Kalitlarni turli vaqt yoqib, issiqligini tekshirish","Buni aniqlab bo‘lmaydi"],c:2
+cat:"💻 КОМПЬЮТЕР",
+q:"Какая часть компьютера выполняет основные вычисления и команды программ?",
+a:["Монитор","Клавиатура","Процессор","Мышь"],c:2
 },
 {
- q:"Bir kilogramm paxta og‘irmi yoki bir kilogramm temir?",
- a:["Paxta","Temir","Ikkalasi teng","Paxta ikki baravar og‘ir"],c:2
+cat:"🔐 КИБЕРБЕЗОПАСНОСТЬ",
+q:"Незнакомец прислал ссылку и обещает бесплатный дорогой телефон. Что делать?",
+a:["Сразу открыть ссылку","Отправить ему пароль","Не переходить по ссылке и проверить источник","Переслать всем друзьям"],c:2
 },
 {
- q:"Senda 5 ta olma bor. 2 tasini do‘stingga berding. O‘zingda nechta olma qoldi?",
- a:["2","3","5","7"],c:1
+cat:"🔢 АЛГОРИТМЫ",
+q:"Алгоритм состоит из 5 команд. Каждая команда выполняется 2 раза. Сколько всего выполнений?",
+a:["5","7","10","12"],c:2
 },
 {
- q:"Elektr poyezdi shimolga qarab ketmoqda. Shamol janubga esmoqda. Poyezd tutuni qaysi tomonga ketadi?",
- a:["Shimolga","Janubga","Sharqqa","Elektr poyezdida tutun bo‘lmaydi"],c:3
+cat:"🤖 ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ",
+q:"Может ли AI иногда давать неправильные ответы?",
+a:["Нет, никогда","Да, поэтому ответы нужно проверять","Только ночью","Только без интернета"],c:1
 },
 {
- q:"Bir kishi 10-qavatda yashaydi. Har kuni lift bilan 7-qavatgacha chiqib, qolganini piyoda yuradi. Yomg‘irli kuni esa 10-qavatgacha chiqadi. Nima sababdan?",
- a:["Lift buzilgan","Uning bo‘yi past, yomg‘irda soyaboni bilan yuqori tugmaga yetadi","U sport bilan shug‘ullanadi","U 7-qavatda ishlaydi"],c:1
+cat:"🧠 ЛОГИКА",
+q:"У тебя 3 коробки. В каждой по 4 микросхемы. Сколько микросхем всего?",
+a:["7","10","12","16"],c:2
 },
 {
- q:"Bir daftar 4 000 so‘m turadi. 3 ta daftar qancha turadi?",
- a:["8 000","10 000","12 000","14 000"],c:2
+cat:"💻 ПРОГРАММИРОВАНИЕ",
+q:"Что такое переменная в программировании?",
+a:["Место для хранения значения","Компьютерная мышь","Вид монитора","Интернет-сайт"],c:0
 },
 {
- q:"Bir xonada 5 ta sham yonib turibdi. 2 tasini o‘chirding. Ertalab nechta sham qoladi?",
- a:["0","2","3","5"],c:1
+cat:"🌐 ИНТЕРНЕТ",
+q:"Что означает WWW в адресе сайта?",
+a:["World Wide Web","World Web Window","Wide Wireless World","Web With Windows"],c:0
 },
 {
- q:"Sen yo‘lda 3 ta odamni ko‘rding: biri shifokor, biri o‘qituvchi, biri haydovchi. Ularning hammasi yomg‘irda soyabonsiz yuribdi, lekin sochlari ho‘l bo‘lmadi. Nega?",
- a:["Yomg‘ir yog‘magan","Ular bosh kiyim kiygan","Ular kal edi","Ular uyda edi"],c:2
+cat:"🔢 АЛГОРИТМЫ",
+q:"Чему равен результат: 5 + 5 × 2?",
+a:["20","15","25","10"],c:1
 },
 {
- q:"Bir ishchi 1 soatda 4 ta quti tayyorlaydi. 3 soatda nechta quti tayyorlaydi?",
- a:["7","10","12","15"],c:2
+cat:"🤖 ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ",
+q:"Как называется процесс обучения AI на примерах и данных?",
+a:["Зарядка","Машинное обучение","Печать","Архивация"],c:1
 },
 {
- q:"Senda 2 litrli va 5 litrli idish bor. Suvni o‘lchash uchun faqat shu idishlardan foydalanasan. 1 litr suvni qanday o‘lchash mumkin?",
- a:["2 litrli idishni to‘ldirib, 5 litrli idishga quyish","5 litrli idishni to‘ldirib, 2 litrli idishga ikki marta quyish","Buni o‘lchab bo‘lmaydi","Ikkala idishni ham to‘ldirish"],c:1
+cat:"🔐 КИБЕРБЕЗОПАСНОСТЬ",
+q:"Почему нельзя сообщать другим свой пароль?",
+a:["Он станет длиннее","Другие могут получить доступ к твоему аккаунту","Интернет отключится","Компьютер сломается"],c:1
 },
 {
- q:"Bir haftada 7 kun bor. 2 haftada nechta kun bo‘ladi?",
- a:["12","13","14","15"],c:2
+cat:"🧠 ЛОГИКА",
+q:"В комнате 4 угла. В каждом углу сидит по одной кошке. Сколько кошек в комнате?",
+a:["2","4","8","16"],c:1
 },
 {
- q:"Sinfda 6 ta parta bor. Har bir partada 2 tadan o‘quvchi o‘tirsa, jami nechta o‘quvchi joylashadi?",
- a:["8","10","12","14"],c:2
+cat:"💻 КОМПЬЮТЕР",
+q:"Какое устройство предназначено для вывода изображения?",
+a:["Микрофон","Сканер","Монитор","Клавиатура"],c:2
 },
 {
- q:"Bir odam yomg‘irda ko‘chada soyabonsiz yurdi. Uning kiyimi ho‘l bo‘ldi, ammo boshidagi bir dona sochi ham ho‘l bo‘lmadi. Nima uchun?",
- a:["U yugurdi","Uning sochi yo‘q edi","Yomg‘ir to‘xtadi","U boshini egdi"],c:1
+cat:"🤖 ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ",
+q:"Что такое нейронная сеть?",
+a:["Сеть из обычных электрических проводов","Модель, вдохновлённая принципами работы нейронов мозга","Обычная клавиатура","Система водоснабжения"],c:1
+},
+{
+cat:"🔢 АЛГОРИТМЫ",
+q:"Какое число пропущено: 1, 3, 6, 10, 15, ...?",
+a:["18","20","21","25"],c:2
+},
+{
+cat:"🌐 ИНТЕРНЕТ",
+q:"Что нужно сделать, чтобы найти информацию в интернете?",
+a:["Использовать поисковую систему","Выключить монитор","Удалить браузер","Отключить клавиатуру"],c:0
+},
+{
+cat:"💻 ПРОГРАММИРОВАНИЕ",
+q:"Что получится после выполнения команды: x = 10; x = x + 5?",
+a:["5","10","15","20"],c:2
+},
+{
+cat:"🔐 КИБЕРБЕЗОПАСНОСТЬ",
+q:"Что такое фишинг?",
+a:["Способ защиты экрана","Попытка обманом получить личные данные","Компьютерная игра","Вид программирования"],c:1
+},
+{
+cat:"🧠 ЛОГИКА",
+q:"У тебя 10 конфет. Ты отдал другу половину. Сколько конфет осталось?",
+a:["2","4","5","10"],c:2
+},
+{
+cat:"🤖 ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ",
+q:"Может ли AI самостоятельно понимать всё так же, как человек?",
+a:["Да, абсолютно всё","Нет, у него есть ограничения","Он всегда знает будущее","Он чувствует всё как человек"],c:1
+},
+{
+cat:"💻 КОМПЬЮТЕР",
+q:"Для чего нужна оперативная память (RAM)?",
+a:["Для временного хранения данных во время работы","Для печати документов","Для подключения мыши","Для охлаждения процессора"],c:0
+},
+{
+cat:"🔢 АЛГОРИТМЫ",
+q:"Если сегодня среда, какой день будет через 10 дней?",
+a:["Пятница","Суббота","Воскресенье","Понедельник"],c:1
+},
+{
+cat:"🤖 ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ",
+q:"Ты попросил AI нарисовать кота. Какой тип AI-задачи это?",
+a:["Генерация изображения","Удаление вируса","Сжатие файла","Ремонт компьютера"],c:0
+},
+{
+cat:"🧠 ЛОГИКА",
+q:"Два отца и два сына пошли гулять. Всего их было трое. Как такое возможно?",
+a:["Один человек исчез","Это дедушка, отец и сын","Один из них робот","Они поссорились"],c:1
+},
+{
+cat:"💻 ПРОГРАММИРОВАНИЕ",
+q:"Что означает HTML?",
+a:["Язык разметки веб-страниц","Язык для создания музыки","Антивирусная программа","Операционная система"],c:0
+},
+{
+cat:"🔐 КИБЕРБЕЗОПАСНОСТЬ",
+q:"Тебе пришло сообщение: «Твой аккаунт заблокирован, отправь пароль». Что это может быть?",
+a:["Официальное обновление","Попытка мошенничества","Обычная игра","Полезная реклама"],c:1
+},
+{
+cat:"🔢 АЛГОРИТМЫ",
+q:"Робот идёт на 3 шага вперёд, затем на 2 назад. На сколько шагов от начальной точки он окажется?",
+a:["1 вперёд","2 вперёд","5 вперёд","1 назад"],c:0
+},
+{
+cat:"🤖 ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ",
+q:"Что такое промпт (prompt)?",
+a:["Команда или запрос, который пользователь даёт AI","Название компьютера","Вид вируса","Пароль от Wi-Fi"],c:0
+},
+{
+cat:"🧠 ЛОГИКА",
+q:"Если 3 принтера печатают 3 страницы за 3 минуты, сколько времени нужно 6 таким принтерам, чтобы напечатать 6 страниц?",
+a:["1 минута","3 минуты","6 минут","9 минут"],c:1
+},
+{
+cat:"💻 КОМПЬЮТЕР",
+q:"Какое расширение обычно используется для изображения?",
+a:[".mp3",".jpg",".exe",".html"],c:1
+},
+{
+cat:"🌐 ИНТЕРНЕТ",
+q:"Что такое браузер?",
+a:["Программа для просмотра веб-страниц","Устройство для печати","Компьютерный процессор","Тип кабеля"],c:0
+},
+{
+cat:"🔢 АЛГОРИТМЫ",
+q:"Найди закономерность: 100, 90, 70, 40, ...",
+a:["30","20","10","0"],c:2
+},
+{
+cat:"🤖 ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ",
+q:"Почему AI может ошибаться, если его обучали на плохих данных?",
+a:["Плохие данные могут привести к неправильным результатам","Он становится человеком","Компьютер выключается","Интернет становится быстрее"],c:0
+},
+{
+cat:"🧠 ЛОГИКА",
+q:"На столе лежат 3 красных и 3 синих карандаша. Сколько карандашей нужно взять, чтобы точно получить два карандаша одного цвета?",
+a:["2","3","4","6"],c:1
+},
+{
+cat:"💻 ПРОГРАММИРОВАНИЕ",
+q:"Что делает условие IF в программе?",
+a:["Повторяет музыку","Проверяет условие и выбирает действие","Выключает компьютер","Удаляет все файлы"],c:1
+},
+{
+cat:"🔐 КИБЕРБЕЗОПАСНОСТЬ",
+q:"Какой способ лучше защищает аккаунт?",
+a:["Один пароль для всех сайтов","Двухфакторная аутентификация","Публикация пароля в профиле","Отключение блокировки"],c:1
+},
+{
+cat:"🤖 ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ",
+q:"Какая задача подходит для AI-переводчика?",
+a:["Перевод текста с одного языка на другой","Замена батарейки","Подключение кабеля","Мытьё компьютера"],c:0
+},
+{
+cat:"🧠 ЛОГИКА",
+q:"В очереди ты стоишь пятым с начала и пятым с конца. Сколько всего человек в очереди?",
+a:["8","9","10","11"],c:1
+},
+{
+cat:"💻 КОМПЬЮТЕР",
+q:"Что произойдёт, если удалить файл и очистить корзину?",
+a:["Файл обычно удаляется из обычного доступа","Файл распечатается","Компьютер станет роботом","Файл превратится в картинку"],c:0
+},
+{
+cat:"🔢 АЛГОРИТМЫ",
+q:"Какое число должно быть следующим: 1, 2, 4, 7, 11, ...?",
+a:["14","15","16","17"],c:2
+},
+{
+cat:"🤖 ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ",
+q:"Что важно сделать перед тем, как использовать ответ AI для школьного проекта?",
+a:["Сразу поверить всему","Проверить информацию по надёжным источникам","Удалить ответ","Скрыть источник"],c:1
+},
+{
+cat:"🧠 ЛОГИКА",
+q:"У тебя есть 8 одинаковых на вид шаров. Один легче остальных. Как минимум за сколько взвешиваний на чашечных весах можно гарантированно найти лёгкий шар?",
+a:["1","2","3","4"],c:2
+},
+{
+cat:"🌍 БУДУЩЕЕ ТЕХНОЛОГИЙ",
+q:"Какой навык будет особенно полезен человеку в мире AI?",
+a:["Умение только быстро печатать","Критическое мышление и способность решать проблемы","Запоминание всех паролей","Отказ от обучения"],c:1
 }
 ];
 
-let index=0,score=0,correct=0,time=25,interval=null,locked=false;
+let current=0,score=0,correct=0,time=25,interval=null,locked=false;
+let shuffled=[];
 
-function begin(){
+function shuffleQuestions(){
+ shuffled=questions.map(q=>{
+  const opts=q.a.map((v,i)=>({text:v,correct:i===q.c}));
+  for(let i=opts.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [opts[i],opts[j]]=[opts[j],opts[i]];
+  }
+  return {...q,opts,answer:opts.findIndex(o=>o.correct)};
+ });
+}
+function startGame(){
+ current=0;score=0;correct=0;
+ shuffleQuestions();
  document.getElementById("start").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
  document.getElementById("game").classList.remove("hidden");
- index=0;score=0;correct=0;
  showQuestion();
 }
 function showQuestion(){
  locked=false;time=25;
- const q=questions[index];
- document.getElementById("counter").textContent=(index+1)+" / "+questions.length;
+ const q=shuffled[current];
+ document.getElementById("number").textContent=current+1;
  document.getElementById("score").textContent=score;
  document.getElementById("time").textContent=time;
- document.getElementById("bar").style.width=(index/questions.length*100)+"%";
+ document.getElementById("timerBox").classList.remove("danger");
+ document.getElementById("progress").style.width=(current/50*100)+"%";
+ document.getElementById("category").textContent=q.cat;
  document.getElementById("question").textContent=q.q;
  document.getElementById("feedback").textContent="";
  document.getElementById("next").classList.add("hidden");
+
  const box=document.getElementById("options");
  box.innerHTML="";
- q.a.forEach((answer,i)=>{
+ q.opts.forEach((option,i)=>{
   const b=document.createElement("button");
   b.className="option";
-  b.textContent=String.fromCharCode(65+i)+". "+answer;
-  b.onclick=()=>choose(i);
+  b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span>';
+  b.appendChild(document.createTextNode(option.text));
+  b.onclick=()=>answer(i);
   box.appendChild(b);
  });
  clearInterval(interval);
  interval=setInterval(()=>{
   time--;
   document.getElementById("time").textContent=time;
-  if(time<=0){
-   clearInterval(interval);
-   choose(-1);
-  }
+  if(time<=7)document.getElementById("timerBox").classList.add("danger");
+  if(time<=0)answer(-1);
  },1000);
 }
-function choose(choice){
+function answer(choice){
  if(locked)return;
  locked=true;
  clearInterval(interval);
- const q=questions[index];
+ const q=shuffled[current];
  const buttons=document.querySelectorAll(".option");
  buttons.forEach(b=>b.disabled=true);
- if(choice===q.c){
-  score+=10;correct++;
-  buttons[choice].classList.add("correct");
-  document.getElementById("feedback").textContent="✅ TO‘G‘RI!";
-  document.getElementById("feedback").style.color="#087a4b";
+
+ if(choice===q.answer){
+  score+=10;
+  correct++;
+  document.getElementById("feedback").textContent="✓ ПРАВИЛЬНО! +10 БАЛЛОВ";
+  document.getElementById("feedback").style.color="#53e3a0";
+  if(choice>=0)buttons[choice].classList.add("selected");
  }else{
-  if(choice>=0)buttons[choice].classList.add("wrong");
   document.getElementById("feedback").textContent=
-   choice===-1?"⏰ VAQT TUGADI!":"❌ NOTO‘G‘RI!";
-  document.getElementById("feedback").style.color="#bd2835";
+   choice===-1?"⏰ ВРЕМЯ ВЫШЛО!":"✕ НЕПРАВИЛЬНО!";
+  document.getElementById("feedback").style.color="#ff7586";
+  if(choice>=0)buttons[choice].classList.add("selected");
  }
  document.getElementById("score").textContent=score;
  document.getElementById("next").classList.remove("hidden");
  document.getElementById("next").textContent=
-  index===questions.length-1?"NATIJANI KO‘RISH 🏆":"KEYINGI SAVOL →";
+  current===49?"ПОСМОТРЕТЬ РЕЗУЛЬТАТ 🏆":"СЛЕДУЮЩИЙ ВОПРОС →";
 }
 function nextQuestion(){
- index++;
- if(index>=questions.length){finish();return;}
+ current++;
+ if(current>=50){finish();return;}
  showQuestion();
 }
 function finish(){
  clearInterval(interval);
  document.getElementById("game").classList.add("hidden");
  document.getElementById("result").classList.remove("hidden");
- document.getElementById("finalScore").textContent=score+"/200";
+ document.getElementById("progress").style.width="100%";
+ document.getElementById("finalScore").textContent=score+"/500";
  document.getElementById("correctCount").textContent=
-  "To‘g‘ri javoblar: "+correct+" / "+questions.length;
- let msg="";
- if(score>=180)msg="🔥 SEN HAQIQIY TOPQIR EKANSAN!";
- else if(score>=140)msg="🚀 JUDA YAXSHI! FIKRLASHING KUCHLI!";
- else if(score>=100)msg="👏 YAXSHI NATIJA! YANADA MASHQ QIL!";
- else msg="💪 HARAKAT QIL! KEYINGI SAFAR YANADA YAXSHI BO‘LADI!";
- document.getElementById("message").textContent=msg;
+ "Правильных ответов: "+correct+" из 50";
+
+ let level="",message="";
+ if(score>=450){
+  level="👑 AI MASTER";
+  message="Потрясающий результат! Ты отлично справляешься с IT-задачами и логикой.";
+ }else if(score>=350){
+  level="🚀 TECH EXPERT";
+  message="Очень хорошо! У тебя сильное логическое мышление и интерес к технологиям.";
+ }else if(score>=250){
+  level="⚡ FUTURE DEVELOPER";
+  message="Хорошая работа! Продолжай изучать программирование и искусственный интеллект.";
+ }else if(score>=150){
+  level="💡 TECH EXPLORER";
+  message="Ты на правильном пути. Практика поможет тебе стать сильнее.";
+ }else{
+  level="🌱 BEGINNER";
+  message="Каждый эксперт когда-то начинал с нуля. Продолжай учиться и пробовать!";
+ }
+ document.getElementById("level").textContent=level;
+ document.getElementById("message").textContent=message;
 }
 function restart(){
- document.getElementById("result").classList.add("hidden");
- document.getElementById("game").classList.remove("hidden");
- beginReset();
-}
-function beginReset(){
- index=0;score=0;correct=0;showQuestion();
+ startGame();
 }
 </script>
 </body>
