@@ -1,549 +1,311 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="uz">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IT Quiz Arena - 5-sinf</title>
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        padding: 20px;
-        font-family: Arial, sans-serif;
-        color: white;
-        background: linear-gradient(135deg, #17133b, #35216b, #153e70);
-      }
-      .app {
-        max-width: 900px;
-        margin: auto;
-      }
-      header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 25px;
-      }
-      .logo {
-        font-size: 23px;
-        font-weight: 900;
-      }
-      .logo span {
-        color: #ffcf4a;
-      }
-      .badge {
-        background: #ffffff20;
-        padding: 10px 15px;
-        border-radius: 30px;
-      }
-      .screen {
-        background: #ffffff12;
-        border: 1px solid #ffffff30;
-        border-radius: 25px;
-        padding: 30px;
-        box-shadow: 0 15px 50px #0004;
-      }
-      .center {
-        text-align: center;
-      }
-      .hidden {
-        display: none !important;
-      }
-      .hero {
-        font-size: 75px;
-        margin: 20px;
-      }
-      h1 {
-        font-size: clamp(30px, 6vw, 48px);
-        margin: 15px 0;
-      }
-      p {
-        color: #ddd;
-        line-height: 1.6;
-      }
-      button {
-        font-size: 16px;
-        font-weight: bold;
-        cursor: pointer;
-        border: 0;
-      }
-      .primary {
-        background: #ffcf4a;
-        color: #21183f;
-        padding: 16px 28px;
-        border-radius: 14px;
-        box-shadow: 0 5px 0 #bd8d20;
-      }
-      .primary:active {
-        transform: translateY(3px);
-        box-shadow: none;
-      }
-      .rules {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        flex-wrap: wrap;
-        margin: 25px 0;
-      }
-      .rule {
-        background: #ffffff17;
-        padding: 12px;
-        border-radius: 12px;
-      }
-      .progress {
-        height: 9px;
-        background: #ffffff25;
-        border-radius: 20px;
-        overflow: hidden;
-        margin: 15px 0 25px;
-      }
-      .progress div {
-        height: 100%;
-        background: #ffcf4a;
-        width: 0;
-        transition: 0.3s;
-      }
-      .topline {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-      }
-      .timer {
-        background: #ffffff20;
-        padding: 10px 15px;
-        border-radius: 12px;
-        font-weight: bold;
-      }
-      .urgent {
-        background: #ff376b !important;
-      }
-      .question {
-        font-size: clamp(22px, 4vw, 32px);
-        line-height: 1.3;
-      }
-      .picture {
-        height: 200px;
-        background: #ffffff12;
-        border-radius: 20px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 100px;
-        margin: 20px 0;
-      }
-      .answers {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-      }
-      .answer {
-        min-height: 75px;
-        padding: 15px;
-        border-radius: 15px;
-        color: white;
-        text-align: left;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        box-shadow: 0 5px 0 #0003;
-      }
-      .answer:nth-child(1) {
-        background: #e84c78;
-      }
-      .answer:nth-child(2) {
-        background: #368fe8;
-      }
-      .answer:nth-child(3) {
-        background: #20a77e;
-      }
-      .answer:nth-child(4) {
-        background: #865ee6;
-      }
-      .answer:disabled {
-        opacity: 1;
-        cursor: default;
-      }
-      .answer.correct {
-        outline: 4px solid #a4ffcf;
-      }
-      .answer.wrong {
-        outline: 4px solid #ffb1c6;
-      }
-      .letter {
-        background: #ffffff30;
-        padding: 9px 12px;
-        border-radius: 8px;
-      }
-      .feedback {
-        background: #ffffff17;
-        padding: 17px;
-        border-radius: 14px;
-        margin-top: 20px;
-        line-height: 1.6;
-      }
-      .feedback strong {
-        display: block;
-        font-size: 19px;
-        margin-bottom: 7px;
-      }
-      .nextrow {
-        text-align: right;
-        margin-top: 20px;
-      }
-      .result-score {
-        font-size: 75px;
-        color: #ffcf4a;
-        font-weight: 900;
-      }
-      .review {
-        display: grid;
-        gap: 10px;
-        text-align: left;
-        margin-top: 25px;
-      }
-      .review div {
-        background: #ffffff15;
-        padding: 14px;
-        border-radius: 12px;
-        line-height: 1.5;
-      }
-      @media (max-width: 600px) {
-        body {
-          padding: 10px;
-        }
-        .screen {
-          padding: 18px;
-        }
-        .answers {
-          grid-template-columns: 1fr;
-        }
-        .picture {
-          height: 160px;
-          font-size: 75px;
-        }
-        header {
-          font-size: 13px;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="app">
-      <header>
-        <div class="logo">⚡ IT <span>QUIZ ARENA</span></div>
-        <div class="badge">5-sinf | IT Challenge</div>
-      </header>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IT Olimpiada Challenge</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:18px;color:white;font-family:Arial,sans-serif;
+ background:radial-gradient(circle at top left,#5135a0,transparent 40%),
+ linear-gradient(135deg,#11112d,#142c55);
+ min-height:100vh
+}
+.app{max-width:950px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.logo{font-weight:900;font-size:22px}.logo span{color:#ffcf4a}
+.tag{background:#ffffff20;padding:10px 14px;border-radius:20px;font-size:13px}
+.screen{background:#ffffff12;border:1px solid #ffffff25;border-radius:25px;padding:28px;box-shadow:0 15px 50px #0005}
+.center{text-align:center}
+.hidden{display:none!important}
+.hero{font-size:75px;margin:12px}
+h1{font-size:clamp(30px,6vw,48px);margin:12px}
+p{color:#d7d4ef;line-height:1.6}
+.primary{background:#ffcf4a;color:#21183f;border:0;padding:16px 25px;border-radius:13px;font-weight:900;cursor:pointer}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0}
+.stat{background:#ffffff18;padding:12px;border-radius:12px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.progress{height:9px;background:#ffffff25;border-radius:20px;margin:20px 0;overflow:hidden}
+.progress div{height:100%;background:#ffcf4a;width:0;transition:.3s}
+.question{font-size:clamp(22px,4vw,32px);line-height:1.4}
+.visual{height:190px;border-radius:18px;background:#171d45;display:flex;align-items:center;justify-content:center;margin:18px 0;font-size:80px}
+.codevisual{font-family:monospace;font-size:clamp(14px,3vw,21px);color:#a6ffcb;line-height:1.7;text-align:left;padding:20px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.answer{padding:17px;border:0;border-radius:14px;color:white;font-weight:bold;text-align:left;min-height:70px;cursor:pointer;display:flex;align-items:center;gap:12px}
+.answer:nth-child(1){background:#e74c78}
+.answer:nth-child(2){background:#367fe4}
+.answer:nth-child(3){background:#199b76}
+.answer:nth-child(4){background:#8158d8}
+.answer:disabled{opacity:1;cursor:default}
+.answer.correct{outline:4px solid #a8ffd0}
+.answer.wrong{outline:4px solid #ffb4c9}
+.letter{background:#ffffff30;padding:9px 12px;border-radius:8px}
+.timer{background:#ffffff20;padding:10px 15px;border-radius:12px;font-weight:bold}
+.urgent{background:#e74c78}
+.feedback{background:#ffffff18;padding:17px;border-radius:13px;margin-top:18px;line-height:1.6}
+.feedback strong{display:block;font-size:18px;margin-bottom:6px}
+.nextrow{text-align:right;margin-top:18px}
+.resultscore{font-size:75px;color:#ffcf4a;font-weight:900}
+.review{display:grid;gap:10px;text-align:left;margin-top:20px}
+.review div{background:#ffffff15;padding:13px;border-radius:12px;line-height:1.5}
+@media(max-width:600px){
+ body{padding:10px}.screen{padding:17px}
+ .answers{grid-template-columns:1fr}
+ .visual{height:150px;font-size:60px}
+}
+</style>
+</head>
+<body>
+<div class="app">
 
-      <!-- START -->
-      <section id="start" class="screen center">
-        <div class="hero">🧠</div>
-        <div class="badge">BILIMINGNI SINAB KO‘R!</div>
-        <h1>IT Quiz Challenge</h1>
-        <p>
-          Kompyuter, internet, algoritm va dasturlash bo‘yicha 10 ta qiziqarli
-          savolga javob ber!
-        </p>
-        <div class="rules">
-          <div class="rule">🖼️ Rasmli savollar</div>
-          <div class="rule">⏱️ 20 soniya</div>
-          <div class="rule">🏆 Tezlik bonusi</div>
-          <div class="rule">📚 Izohli javoblar</div>
-        </div>
-        <button class="primary" onclick="startQuiz()">
-          O‘YINNI BOSHLASH →
-        </button>
-      </section>
+<header>
+ <div class="logo">⚡ IT <span>OLIMPIADA</span></div>
+ <div class="tag">LEVEL 2 · 5-SINF</div>
+</header>
 
-      <!-- QUIZ -->
-      <section id="game" class="screen hidden">
-        <div class="topline">
-          <b id="qnum">SAVOL 1 / 10</b>
-          <div>
-            <span class="badge">⭐ Ball: <b id="score">0</b></span>
-            <span class="timer" id="timer">⏱ 20s</span>
-          </div>
-        </div>
-
-        <div class="progress"><div id="progress"></div></div>
-
-        <h2 class="question" id="question"></h2>
-        <div class="picture" id="picture"></div>
-        <div class="answers" id="answers"></div>
-
-        <div id="feedback" class="feedback hidden"></div>
-        <div class="nextrow">
-          <button id="next" class="primary hidden" onclick="nextQuestion()">
-            Keyingi savol →
-          </button>
-        </div>
-      </section>
-
-      <!-- RESULT -->
-      <section id="result" class="screen center hidden">
-        <div class="hero">🏆</div>
-        <h1>Quiz yakunlandi!</h1>
-        <div class="result-score" id="finalscore">0</div>
-        <p id="message"></p>
-        <h3>To‘g‘ri javoblar: <span id="rightcount"></span>/10</h3>
-        <div class="review" id="review"></div>
-        <br />
-        <button class="primary" onclick="restart()">QAYTA O‘YNASH ↻</button>
-      </section>
-    </div>
-
-    <script>
-      const questions = [
-        {
-          q: "Kompyuterning miyasi deb qaysi qurilmaga aytiladi?",
-          picture: "🧠",
-          a: ["Monitor", "Protsessor (CPU)", "Klaviatura", "Sichqoncha"],
-          c: 1,
-          e: "Protsessor buyruqlarni bajaradi va kompyuter ishini boshqaradi.",
-        },
-        {
-          q: "Qaysi qurilma tasvirni ekranda ko‘rsatadi?",
-          picture: "🖥️",
-          a: ["Printer", "Sichqoncha", "Monitor", "Klaviatura"],
-          c: 2,
-          e: "Monitor — ma’lumot va tasvirlarni ekranda ko‘rsatadigan qurilma.",
-        },
-        {
-          q: "Internetda qaysi parol kuchliroq?",
-          picture: "🔐",
-          a: ["123456", "ismim", "Qwerty", "T9#kL2!p"],
-          c: 3,
-          e: "Kuchli parolda harflar, raqamlar va maxsus belgilar aralash bo‘ladi.",
-        },
-        {
-          q: "Algoritm nima?",
-          picture: "🔄",
-          a: [
-            "Kompyuter o‘yini",
-            "Muammoni yechish uchun ketma-ket ko‘rsatmalar",
-            "Monitor turi",
-            "Internet manzili",
-          ],
-          c: 1,
-          e: "Algoritm — maqsadga erishish uchun bajariladigan tartibli qadamlar ketma-ketligi.",
-        },
-        {
-          q: "HTML nima uchun ishlatiladi?",
-          picture: "💻",
-          a: [
-            "Veb-sahifa tuzilishini yaratish",
-            "Rasm chizish",
-            "Kompyuterni yoqish",
-            "Virusni o‘chirish",
-          ],
-          c: 0,
-          e: "HTML veb-sahifaning tuzilishini yaratadi: sarlavha, matn, rasm va havolalar.",
-        },
-        {
-          q: "Fayllarni saqlash uchun qaysi qurilma ishlatiladi?",
-          picture: "💾",
-          a: ["Protsessor", "SSD yoki HDD", "Monitor", "Mikrofon"],
-          c: 1,
-          e: "SSD va HDD fayllar, dasturlar va boshqa ma’lumotlarni saqlaydi.",
-        },
-        {
-          q: "Elektron xat yuborish uchun nima kerak?",
-          picture: "📧",
-          a: ["Printer", "Elektron pochta manzili", "Kalkulyator", "Fleshka"],
-          c: 1,
-          e: "Elektron pochta orqali internet yordamida xabar va fayllar yuboriladi.",
-        },
-        {
-          q: "Sichqoncha bilan obyektni tanlash uchun nima qilinadi?",
-          picture: "🖱️",
-          a: [
-            "O‘ng tugma bosiladi",
-            "Chap tugma bilan bir marta bosiladi",
-            "Monitor o‘chiriladi",
-            "Klaviatura uziladi",
-          ],
-          c: 1,
-          e: "Ko‘p dasturlarda obyektni tanlash uchun chap tugma bir marta bosiladi.",
-        },
-        {
-          q: "Qaysi biri internet brauzeri?",
-          picture: "🌐",
-          a: ["Google Chrome", "Paint", "Calculator", "Notepad"],
-          c: 0,
-          e: "Google Chrome — internetdagi veb-saytlarni ochish uchun ishlatiladigan brauzer.",
-        },
-        {
-          q: "Dasturlashda buyruqlarni takrorlash uchun nima ishlatiladi?",
-          picture: "🔁",
-          a: ["Sikl (loop)", "Monitor", "Papka", "Parol"],
-          c: 0,
-          e: "Sikl bir yoki bir nechta buyruqni takroran bajarish imkonini beradi.",
-        },
-      ];
-
-      let index = 0;
-      let score = 0;
-      let right = 0;
-      let remaining = 20;
-      let timer = null;
-      let locked = false;
-      let logs = [];
-
-      function startQuiz() {
-        index = 0;
-        score = 0;
-        right = 0;
-        logs = [];
-        document.getElementById("start").classList.add("hidden");
-        document.getElementById("result").classList.add("hidden");
-        document.getElementById("game").classList.remove("hidden");
-        renderQuestion();
-      }
-
-      function renderQuestion() {
-        clearInterval(timer);
-        locked = false;
-        remaining = 20;
-
-        const q = questions[index];
-
-        document.getElementById("qnum").textContent =
-          `SAVOL ${index + 1} / ${questions.length}`;
-
-        document.getElementById("score").textContent = score;
-        document.getElementById("question").textContent = q.q;
-        document.getElementById("picture").textContent = q.picture;
-        document.getElementById("progress").style.width =
-          (index / questions.length) * 100 + "%";
-
-        document.getElementById("feedback").classList.add("hidden");
-        document.getElementById("next").classList.add("hidden");
-
-        const answers = document.getElementById("answers");
-        answers.innerHTML = "";
-
-        q.a.forEach((answer, i) => {
-          const btn = document.createElement("button");
-          btn.className = "answer";
-          btn.innerHTML = `<span class="letter">${["A", "B", "C", "D"][i]}</span>
-    <span>${answer}</span>`;
-          btn.onclick = () => choose(i);
-          answers.appendChild(btn);
-        });
-
-        updateTimer();
-
-        timer = setInterval(() => {
-          remaining--;
-          updateTimer();
-          if (remaining <= 0) choose(-1);
-        }, 1000);
-      }
-
-      function updateTimer() {
-        const t = document.getElementById("timer");
-        t.textContent = "⏱ " + remaining + "s";
-        t.classList.toggle("urgent", remaining <= 5);
-      }
-
-      function choose(choice) {
-        if (locked) return;
-        locked = true;
-        clearInterval(timer);
-
-        const q = questions[index];
-        const correct = choice === q.c;
-        const buttons = [...document.getElementById("answers").children];
-
-        buttons.forEach((btn, i) => {
-          btn.disabled = true;
-          if (i === q.c) btn.classList.add("correct");
-          if (i === choice && !correct) btn.classList.add("wrong");
-        });
-
-        let earned = 0;
-
-        if (correct) {
-          right++;
-          earned = 100 + remaining * 10;
-          score += earned;
-        }
-
-        logs.push({ correct, choice });
-
-        document.getElementById("score").textContent = score;
-
-        const feedback = document.getElementById("feedback");
-        feedback.classList.remove("hidden");
-
-        if (correct) {
-          feedback.innerHTML = `<strong>🎉 TO‘G‘RI! +${earned} BALL</strong>${q.e}`;
-        } else if (choice === -1) {
-          feedback.innerHTML = `<strong>⏰ VAQT TUGADI!</strong>
-   To‘g‘ri javob: ${q.a[q.c]}<br>${q.e}`;
-        } else {
-          feedback.innerHTML = `<strong>❌ XATO JAVOB!</strong>
-   To‘g‘ri javob: ${q.a[q.c]}<br>${q.e}`;
-        }
-
-        const next = document.getElementById("next");
-        next.textContent =
-          index === questions.length - 1
-            ? "NATIJANI KO‘RISH 🏆"
-            : "KEYINGI SAVOL →";
-        next.classList.remove("hidden");
-      }
-
-      function nextQuestion() {
-        index++;
-        if (index < questions.length) {
-          renderQuestion();
-        } else {
-          showResult();
-        }
-      }
-
-      function showResult() {
-        document.getElementById("game").classList.add("hidden");
-        document.getElementById("result").classList.remove("hidden");
-
-        document.getElementById("finalscore").textContent = score;
-        document.getElementById("rightcount").textContent = right;
-
-        let message = "";
-
-        if (right === 10) message = "Mukammal! Sen haqiqiy IT bilimdonisan! 🥇";
-        else if (right >= 7)
-          message = "Juda yaxshi! Sen IT sohasida yaxshi bilimga egasan! 🥈";
-        else if (right >= 4)
-          message = "Yaxshi urinish! Yana mashq qilib ko‘r! 🥉";
-        else
-          message = "Harakat qilishda davom et! Bilim mashq bilan oshadi! 💪";
-
-        document.getElementById("message").textContent = message;
-
-        document.getElementById("review").innerHTML =
-          "<h3>📋 JAVOBLAR TAHLILI</h3>" +
-          questions
-            .map(
-              (q, i) => `
- <div>
-  ${logs[i].correct ? "✅" : "❌"}
-  <b>${i + 1}. ${q.q}</b><br>
-  To‘g‘ri javob: ${q.a[q.c]}<br>
-  <small>${q.e}</small>
+<section id="start" class="screen center">
+ <div class="hero">🚀</div>
+ <div class="tag">SENING IT BILIMING QANCHALIK KUCHLI?</div>
+ <h1>IT Olimpiada<br><span style="color:#ffcf4a">Challenge</span></h1>
+ <p>
+ Bu oddiy test emas! Mantiqiy fikrlash, algoritmlar,
+ kod tahlili va IT bilimlaringni sinab ko‘r.
+ </p>
+ <div class="stats">
+  <div class="stat">🧩 15 ta savol</div>
+  <div class="stat">⏱️ 20 soniya</div>
+  <div class="stat">🏆 3000 gacha ball</div>
+  <div class="stat">🔥 LEVEL 2</div>
  </div>
- `,
-            )
-            .join("");
-      }
+ <button class="primary" onclick="startQuiz()">CHALLENGE'NI BOSHLASH →</button>
+</section>
 
-      function restart() {
-        document.getElementById("result").classList.add("hidden");
-        startQuiz();
-      }
-    </script>
-  </body>
+<section id="game" class="screen hidden">
+ <div class="topline">
+  <b id="qnum">SAVOL 1/15</b>
+  <div>
+   <span class="tag">⭐ <b id="score">0</b></span>
+   <span class="timer" id="timer">20s</span>
+  </div>
+ </div>
+ <div class="progress"><div id="progress"></div></div>
+ <h2 class="question" id="question"></h2>
+ <div class="visual" id="visual"></div>
+ <div class="answers" id="answers"></div>
+ <div id="feedback" class="feedback hidden"></div>
+ <div class="nextrow">
+  <button id="next" class="primary hidden" onclick="nextQuestion()">KEYINGISI →</button>
+ </div>
+</section>
+
+<section id="result" class="screen center hidden">
+ <div class="hero">🏆</div>
+ <h1>Challenge tugadi!</h1>
+ <div class="resultscore" id="finalscore">0</div>
+ <p id="message"></p>
+ <h3>To‘g‘ri javoblar: <span id="rightcount"></span>/15</h3>
+ <div class="review" id="review"></div>
+ <br>
+ <button class="primary" onclick="restart()">QAYTA URINISH ↻</button>
+</section>
+
+</div>
+
+<script>
+const questions=[
+{
+q:"Algoritm natijasini top: x = 5. x = x + 3. x = x * 2. Yakunda x nechaga teng?",
+v:"<div class='codevisual'>x = 5<br>x = x + 3<br>x = x * 2<br>print(x)</div>",
+a:["13","16","10","8"],c:1,
+e:"Avval 5 + 3 = 8. Keyin 8 × 2 = 16."
+},
+{
+q:"Bir papkada 3 ta fayl bor. Har bir fayl hajmi 2 MB. Jami qancha joy egallaydi?",
+v:"📁 📄 📄 📄",
+a:["5 MB","6 MB","8 MB","9 MB"],c:1,
+e:"3 × 2 MB = 6 MB."
+},
+{
+q:"Qaysi ketma-ketlik kompyuterning ishlashiga mos?",
+v:"⚡ → 🧠 → 🖥️",
+a:["Monitor → CPU → Elektr","Kiritish → Qayta ishlash → Chiqarish","CPU → Klaviatura → Internet","Internet → Monitor → CPU"],c:1,
+e:"Kompyuter ma'lumotni qabul qiladi, protsessor qayta ishlaydi va natijani chiqaradi."
+},
+{
+q:"Scratch dasturida 4 marta takrorlash ichida 3 qadam yurish buyrug‘i bo‘lsa, jami necha qadam yuradi?",
+v:"<div class='codevisual'>🔁 4 marta takrorla<br>　↳ 3 qadam yur</div>",
+a:["7","9","12","16"],c:2,
+e:"4 × 3 = 12 qadam."
+},
+{
+q:"HTML kodida sarlavha yaratish uchun qaysi teg ishlatiladi?",
+v:"<div class='codevisual'>&lt;h1&gt;Salom!&lt;/h1&gt;<br>&lt;p&gt;Matn&lt;/p&gt;</div>",
+a:["<p>","<img>","<h1>","<br>"],c:2,
+e:"h1 — eng muhim darajadagi sarlavha tegi."
+},
+{
+q:"Quyidagi sonlar ketma-ketligini davom ettir: 2, 4, 8, 16, ...",
+v:"2 → 4 → 8 → 16 → ?",
+a:["18","24","30","32"],c:3,
+e:"Har bir son oldingisining 2 baravari. 16 × 2 = 32."
+},
+{
+q:"Internetda HTTPS nimani bildiradi?",
+v:"🔒 🌐",
+a:["Sayt tezligini","Xavfsiz shifrlangan ulanishni","Kompyuter xotirasini","Internet parolini"],c:1,
+e:"HTTPS brauzer va sayt orasidagi ma'lumotlarni shifrlashga yordam beradi."
+},
+{
+q:"Agar 1 byte = 8 bit bo‘lsa, 4 byte necha bit bo‘ladi?",
+v:"<div style='font-size:30px'>1 BYTE = 8 BIT</div>",
+a:["16 bit","24 bit","32 bit","64 bit"],c:2,
+e:"4 × 8 = 32 bit."
+},
+{
+q:"Quyidagi kodda ekranga nima chiqadi?",
+v:"<div class='codevisual'>a = 10<br>b = 4<br>print(a - b)</div>",
+a:["14","6","40","4"],c:1,
+e:"10 − 4 = 6."
+},
+{
+q:"Kompyuterda bir vaqtning o‘zida bir nechta dastur ishlashiga nima deyiladi?",
+v:"🖥️ + 🌐 + 🎵",
+a:["Multitasking","Formatting","Downloading","Coding"],c:0,
+e:"Multitasking — bir nechta vazifani bir vaqtda bajarish."
+},
+{
+q:"Agar A=1, B=2, C=3 bo‘lsa, CAB kodi qaysi sonlar bilan ifodalanadi?",
+v:"A = 1　 B = 2　 C = 3",
+a:["1-2-3","3-1-2","2-1-3","3-2-1"],c:1,
+e:"C=3, A=1, B=2. Javob: 3-1-2."
+},
+{
+q:"Saytdagi rasmni ko‘rsatish uchun HTML'da qaysi teg ishlatiladi?",
+v:"<div class='codevisual'>&lt;img src='rasm.jpg'&gt;</div>",
+a:["<image>","<picturefile>","<img>","<photo>"],c:2,
+e:"img tegi rasmni sahifaga joylashtirish uchun ishlatiladi."
+},
+{
+q:"Agar 5 ta kompyuterda har birida 2 tadan monitor bo‘lsa, jami nechta monitor bor?",
+v:"💻 💻 💻 💻 💻",
+a:["7","10","12","15"],c:1,
+e:"5 × 2 = 10 ta monitor."
+},
+{
+q:"Qaysi holat fishing (phishing) hujumiga misol bo‘ladi?",
+v:"🎣 📩",
+a:["Dars videosini ko‘rish","Notanish xabardagi soxta havola orqali parol so‘rash","Kompyuterni o‘chirish","Faylni saqlash"],c:1,
+e:"Fishing — foydalanuvchining maxfiy ma'lumotlarini aldov orqali qo‘lga kiritishga urinish."
+},
+{
+q:"Quyidagi amallarni bajar: 20 / 4 + 3 × 2. Natija qancha?",
+v:"<div style='font-size:34px;font-weight:bold'>20 ÷ 4 + 3 × 2 = ?</div>",
+a:["16","11","13","10"],c:1,
+e:"Avval bo‘lish va ko‘paytirish: 5 + 6 = 11."
+}
+];
+
+let index=0,score=0,right=0,time=20,timer=null,locked=false,logs=[];
+
+function startQuiz(){
+ index=0;score=0;right=0;logs=[];
+ document.getElementById("start").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ render();
+}
+
+function render(){
+ clearInterval(timer);locked=false;time=20;
+ let q=questions[index];
+ document.getElementById("qnum").textContent=`SAVOL ${index+1}/15`;
+ document.getElementById("score").textContent=score;
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("visual").innerHTML=q.v;
+ document.getElementById("progress").style.width=(index/15*100)+"%";
+ document.getElementById("feedback").classList.add("hidden");
+ document.getElementById("next").classList.add("hidden");
+
+ let box=document.getElementById("answers");
+ box.innerHTML="";
+ q.a.forEach((a,i)=>{
+  let b=document.createElement("button");
+  b.className="answer";
+  b.innerHTML=`<span class="letter">${["A","B","C","D"][i]}</span><span>${a}</span>`;
+  b.onclick=()=>choose(i);
+  box.appendChild(b);
+ });
+ updateTimer();
+ timer=setInterval(()=>{
+  time--;updateTimer();
+  if(time<=0)choose(-1);
+ },1000);
+}
+
+function updateTimer(){
+ let el=document.getElementById("timer");
+ el.textContent="⏱ "+time+"s";
+ el.classList.toggle("urgent",time<=5);
+}
+
+function choose(choice){
+ if(locked)return;
+ locked=true;clearInterval(timer);
+ let q=questions[index],correct=choice===q.c,earned=0;
+ let buttons=[...document.getElementById("answers").children];
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.c)b.classList.add("correct");
+  if(i===choice&&!correct)b.classList.add("wrong");
+ });
+ if(correct){right++;earned=100+time*10;score+=earned}
+ logs.push({correct,choice});
+ document.getElementById("score").textContent=score;
+
+ let f=document.getElementById("feedback");
+ f.classList.remove("hidden");
+ f.innerHTML=correct
+ ?`<strong>🔥 TO‘G‘RI! +${earned} BALL</strong>${q.e}`
+ :`<strong>❌ ${choice===-1?"VAQT TUGADI":"NOTO‘G‘RI JAVOB"}</strong>To‘g‘ri javob: <b>${q.a[q.c]}</b><br>${q.e}`;
+
+ let n=document.getElementById("next");
+ n.textContent=index===14?"NATIJANI KO‘RISH 🏆":"KEYINGI SAVOL →";
+ n.classList.remove("hidden");
+}
+
+function nextQuestion(){
+ index++;
+ if(index<15)render();
+ else result();
+}
+
+function result(){
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("finalscore").textContent=score;
+ document.getElementById("rightcount").textContent=right;
+
+ let msg=right===15?"G‘AROYIB! SEN IT MASTER! 🥇":
+ right>=12?"AJOYIB! SENING BILIMING JUDA KUCHLI! 🥈":
+ right>=9?"YAXSHI NATIJA! YANA MASHQ QIL! 🥉":
+ right>=5?"YAXSHI URINISH! O‘RGANISHDA DAVOM ET! 💪":
+ "TASLIM BO‘LMA! HAR BIR XATO — YANGI BILIM!";
+ document.getElementById("message").textContent=msg;
+
+ document.getElementById("review").innerHTML=
+ "<h3>JAVOBLAR TAHLILI</h3>"+
+ questions.map((q,i)=>`
+ <div>${logs[i].correct?"✅":"❌"} <b>${i+1}. ${q.q}</b><br>
+ To‘g‘ri javob: ${q.a[q.c]}<br>
+ <small>${q.e}</small></div>`).join("");
+}
+
+function restart(){
+ document.getElementById("result").classList.add("hidden");
+ startQuiz();
+}
+</script>
+</body>
 </html>
