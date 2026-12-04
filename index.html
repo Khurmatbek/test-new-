@@ -4,449 +4,381 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Men qanday insonman? — Psixologik test</title>
+<title>LOGIC BATTLE — 5–6-sinf</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:18px;font-family:Arial,sans-serif;color:white;
- background:radial-gradient(circle at top left,#6042a2,transparent 40%),
- linear-gradient(135deg,#17152f,#243d69);
+ margin:0;padding:16px;color:white;font-family:Arial,sans-serif;
+ background:radial-gradient(circle at 10% 10%,#553a9d,transparent 35%),
+ linear-gradient(135deg,#111329,#172c55);
  min-height:100vh
 }
-.app{max-width:850px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-.logo{font-size:21px;font-weight:900}
-.logo span{color:#ffcf4a}
+.app{max-width:950px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
+.logo{font-size:22px;font-weight:900}.logo span{color:#ffcf4a}
 .tag{background:#ffffff20;padding:9px 13px;border-radius:20px;font-size:13px}
 .card{
- background:#ffffff12;border:1px solid #ffffff25;border-radius:24px;
- padding:clamp(18px,4vw,35px);box-shadow:0 15px 45px #0004
+ background:#ffffff12;border:1px solid #ffffff25;
+ border-radius:24px;padding:clamp(18px,4vw,32px);
+ box-shadow:0 15px 45px #0005
 }
 .center{text-align:center}
 .hidden{display:none!important}
-.hero{font-size:75px;margin:12px}
-h1{font-size:clamp(28px,5vw,45px);line-height:1.15}
-p{color:#ddd;line-height:1.7}
+.hero{font-size:76px;margin:15px}
+h1{font-size:clamp(30px,6vw,49px);margin:12px}
+p{color:#d8d5ef;line-height:1.65}
 .primary{
- border:0;background:#ffcf4a;color:#251b46;
- padding:15px 25px;border-radius:13px;font-weight:900;
- cursor:pointer;font-size:16px
+ border:0;background:#ffcf4a;color:#21183f;
+ padding:15px 24px;border-radius:13px;font-weight:900;
+ font-size:15px;cursor:pointer
 }
 .primary:disabled{opacity:.4;cursor:not-allowed}
-.progress{height:9px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:20px 0}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.stat{background:#ffffff17;padding:12px;border-radius:12px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.progress{height:9px;background:#ffffff25;border-radius:20px;overflow:hidden;margin:20px 0}
 .progress div{height:100%;background:#ffcf4a;width:0;transition:.3s}
-.question{font-size:clamp(21px,4vw,29px);line-height:1.4}
-.qmeta{display:flex;justify-content:space-between;color:#ddd;font-size:14px}
-.options{display:grid;gap:12px;margin:25px 0}
-.option{
- background:#ffffff14;border:2px solid #ffffff20;
- color:white;text-align:left;padding:17px;border-radius:14px;
- cursor:pointer;font-size:16px;line-height:1.4;transition:.15s
+.question{font-size:clamp(21px,4vw,30px);line-height:1.4}
+.visual{
+ min-height:150px;background:#171d45;border-radius:18px;
+ margin:18px 0;padding:18px;display:flex;align-items:center;
+ justify-content:center;text-align:center;font-size:clamp(25px,5vw,42px);
+ line-height:1.5;overflow:auto
 }
-.option:hover{background:#ffffff25}
-.option.selected{border-color:#ffcf4a;background:#ffcf4a20}
-.result-icon{font-size:80px}
-.result-title{color:#ffcf4a}
-.result-section{
- background:#ffffff12;padding:17px;border-radius:15px;
- margin:13px 0;text-align:left;line-height:1.6
+.visual .small{font-size:18px}
+.visual table{border-collapse:collapse;font-size:24px}
+.visual td{border:2px solid #8b84c5;padding:9px 15px}
+.visual .maze{font-family:monospace;font-size:clamp(18px,4vw,26px);line-height:1.4;letter-spacing:3px;white-space:pre}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{
+ min-height:67px;padding:14px;border:0;border-radius:14px;
+ color:white;font-weight:bold;text-align:left;cursor:pointer;
+ display:flex;align-items:center;gap:11px;line-height:1.4
 }
-.bar{height:10px;background:#ffffff20;border-radius:20px;overflow:hidden;margin-top:8px}
-.bar div{height:100%;background:#ffcf4a}
+.answer:nth-child(1){background:#e84c78}
+.answer:nth-child(2){background:#367fe4}
+.answer:nth-child(3){background:#1b9b78}
+.answer:nth-child(4){background:#8158d8}
+.answer:disabled{opacity:1;cursor:default}
+.answer.correct{outline:4px solid #a4ffd0}
+.answer.wrong{outline:4px solid #ffb5c9}
+.letter{background:#ffffff30;padding:8px 11px;border-radius:8px}
+.timer{background:#ffffff20;padding:10px 14px;border-radius:12px;font-weight:bold}
+.urgent{background:#e84c78}
+.feedback{background:#ffffff18;padding:17px;border-radius:14px;margin-top:18px;line-height:1.6}
+.feedback strong{display:block;font-size:19px;margin-bottom:6px}
+.nextrow{text-align:right;margin-top:18px}
+.resultscore{font-size:76px;font-weight:900;color:#ffcf4a}
+.review{display:grid;gap:10px;text-align:left;margin-top:22px}
+.review div{background:#ffffff15;padding:13px;border-radius:12px;line-height:1.6}
 .nameinput{
- width:100%;padding:15px;border-radius:12px;
- border:1px solid #ffffff40;background:#ffffff12;color:white;
- font-size:16px;margin:15px 0
+ width:100%;max-width:400px;padding:14px;border-radius:12px;
+ border:1px solid #ffffff40;background:#ffffff15;color:white;font-size:16px
 }
-.nameinput::placeholder{color:#c9c5e8}
-.small{font-size:13px;color:#c9c5e8}
-@media(max-width:550px){
- body{padding:10px}
- header{gap:8px}
- .card{padding:18px}
- .option{padding:14px}
+.nameinput::placeholder{color:#ccc}
+@media(max-width:600px){
+ body{padding:10px}.card{padding:17px}
+ .answers{grid-template-columns:1fr}
+ .visual{min-height:125px}
 }
 </style>
 </head>
 <body>
 <div class="app">
-
 <header>
- <div class="logo">🧠 <span>MEN VA MENING DUNYOM</span></div>
- <div class="tag">20 SAVOL</div>
+ <div class="logo">🧠 <span>LOGIC BATTLE</span></div>
+ <div class="tag">LEVEL 5–6 · 20 SAVOL</div>
 </header>
 
-<!-- START -->
 <section id="start" class="card center">
- <div class="hero">🌟</div>
- <div class="tag">O‘ZINGNI YAXSHIROQ ANGLA</div>
- <h1>Men qanday <span style="color:#ffcf4a">insonman?</span></h1>
+ <div class="hero">🔐</div>
+ <div class="tag">SENING MIYANG QANCHALIK TEZ ISHLAYDI?</div>
+ <h1>LOGIC <span style="color:#ffcf4a">BATTLE</span></h1>
  <p>
- Har bir insonning o‘ziga xos fikrlashi, qobiliyati va xarakteri bor.
- Ushbu test orqali o‘zing haqingda yangi narsalarni bilib ol.
+ 20 ta murakkab boshqotirma. Har bir savol seni fikrlashga,
+ kuzatishga va to‘g‘ri qaror qabul qilishga majbur qiladi.
+ Bu yerda shoshilish emas, aqlli fikrlash muhim!
  </p>
- <input id="studentName" class="nameinput" placeholder="Ismingni kiriting..." maxlength="30">
- <div style="margin:20px 0">
-  <div class="tag">20 ta savol · 4 ta javob · Shaxsiy natija</div>
+ <input id="studentName" class="nameinput" placeholder="Ismingni yoz..." maxlength="30">
+ <div class="stats">
+  <div class="stat">🧩 20 topshiriq</div>
+  <div class="stat">⏱️ 30 soniya</div>
+  <div class="stat">🏆 2000 ball</div>
+  <div class="stat">🔥 Qiyin daraja</div>
  </div>
- <button class="primary" onclick="startTest()">TESTNI BOSHLASH →</button>
- <p class="small">Bu test tashxis qo‘ymaydi. Javoblarda to‘g‘ri yoki noto‘g‘ri variant yo‘q.</p>
+ <button class="primary" onclick="startGame()">BOSHLASH →</button>
+ <p class="small">Har bir savolda bitta to‘g‘ri javob bor.</p>
 </section>
 
-<!-- QUESTIONS -->
-<section id="test" class="card hidden">
- <div class="qmeta">
+<section id="game" class="card hidden">
+ <div class="topline">
   <b id="counter">SAVOL 1 / 20</b>
-  <span id="percent">5%</span>
+  <div>
+   <span class="tag">⭐ <b id="score">0</b></span>
+   <span class="timer" id="timer">30s</span>
+  </div>
  </div>
  <div class="progress"><div id="progress"></div></div>
+ <div class="tag" id="category">MANTIQ</div>
  <h2 class="question" id="question"></h2>
- <div class="options" id="options"></div>
- <button class="primary" id="next" disabled onclick="nextQuestion()">DAVOM ETISH →</button>
+ <div class="visual" id="visual"></div>
+ <div class="answers" id="answers"></div>
+ <div id="feedback" class="feedback hidden"></div>
+ <div class="nextrow">
+  <button id="next" class="primary hidden" onclick="nextQuestion()">KEYINGISI →</button>
+ </div>
 </section>
 
-<!-- RESULT -->
-<section id="result" class="card hidden">
- <div class="center">
-  <div class="result-icon" id="resultIcon">🌟</div>
-  <div class="tag">SENING SHAXSIY NATIJANG</div>
-  <h1 id="greeting"></h1>
-  <h2 class="result-title" id="type"></h2>
-  <p id="summary"></p>
- </div>
-
- <div class="result-section">
-  <h3>💎 Sening kuchli tomonlaring</h3>
-  <p id="strengths"></p>
- </div>
-
- <div class="result-section">
-  <h3>🌱 Rivojlantirish mumkin bo‘lgan jihatlar</h3>
-  <p id="growth"></p>
- </div>
-
- <div class="result-section">
-  <h3>🚀 Senga tavsiya</h3>
-  <p id="advice"></p>
- </div>
-
- <div class="result-section">
-  <h3>📊 Javoblaring bo‘yicha yo‘nalishlar</h3>
-  <div id="scores"></div>
- </div>
-
- <p class="small">
-  Eslatma: natija sening ayni paytdagi javoblaringga asoslangan.
-  Bu o‘zgarmas xarakter tavsifi yoki psixologik tashxis emas.
- </p>
-
- <div class="center" style="margin-top:20px">
-  <button class="primary" onclick="restart()">QAYTA ISHLASH ↻</button>
-  <button class="primary" onclick="window.print()" style="margin:8px">NATIJANI CHOP ETISH</button>
- </div>
+<section id="result" class="card center hidden">
+ <div class="hero" id="resultIcon">🏆</div>
+ <div class="tag">SENING NATIJANG</div>
+ <h1 id="greeting">Ajoyib!</h1>
+ <div class="resultscore" id="finalscore">0</div>
+ <h2 id="level"></h2>
+ <p id="message"></p>
+ <h3>To‘g‘ri javoblar: <span id="rightcount"></span>/20</h3>
+ <div class="review" id="review"></div>
+ <br>
+ <button class="primary" onclick="restart()">QAYTA URINISH ↻</button>
 </section>
 </div>
 
 <script>
 const questions=[
- {
-  q:"Bo‘sh vaqting bor. Qaysi mashg‘ulotni tanlaysan?",
-  a:[
-   ["Do‘stlarim bilan vaqt o‘tkazaman","social"],
-   ["Yangi narsa o‘rganaman","creative"],
-   ["Biror muammoni hal qilaman","logic"],
-   ["Yolg‘iz qolib reja tuzaman","leader"]
-  ]
- },
- {
-  q:"Guruhda yangi loyiha boshlanmoqda. Sen nima qilasan?",
-  a:[
-   ["G‘oya taklif qilaman","creative"],
-   ["Ishlarni taqsimlashga yordam beraman","leader"],
-   ["Muammoni tahlil qilaman","logic"],
-   ["Hamma bilan maslahatlashaman","social"]
-  ]
- },
- {
-  q:"Do‘sting xafa bo‘lib o‘tiribdi. Nima qilasan?",
-  a:[
-   ["Uni tinglayman va tushunishga harakat qilaman","social"],
-   ["Muammosiga yechim izlayman","logic"],
-   ["Kayfiyatini ko‘tarishga harakat qilaman","creative"],
-   ["Unga yordam berish uchun harakatni boshlayman","leader"]
-  ]
- },
- {
-  q:"Qiyin topshiriq berildi. Birinchi reaksiyang qanday?",
-  a:[
-   ["Yechimni bosqichlarga ajrataman","logic"],
-   ["Boshqacha usul o‘ylab topaman","creative"],
-   ["O‘zimga ishonib boshlayman","leader"],
-   ["Boshqalarning fikrini ham eshitaman","social"]
-  ]
- },
- {
-  q:"Qaysi gap senga ko‘proq mos?",
-  a:[
-   ["Men yangi g‘oyalarni yaxshi ko‘raman","creative"],
-   ["Men tartib va rejani yaxshi ko‘raman","leader"],
-   ["Men odamlarni tushunishga harakat qilaman","social"],
-   ["Men sabab va natijani izlayman","logic"]
-  ]
- },
- {
-  q:"Musobaqada jamoang yutqazdi. Nima qilasan?",
-  a:[
-   ["Xatolarni tahlil qilaman","logic"],
-   ["Jamoani ruhlantiraman","leader"],
-   ["Hamma bilan gaplashib olaman","social"],
-   ["Keyingi safar uchun yangi strategiya o‘ylayman","creative"]
-  ]
- },
- {
-  q:"Yangi mavzuni qanday o‘rganish yoqadi?",
-  a:[
-   ["Tajriba qilib ko‘rish orqali","creative"],
-   ["Qadam-baqadam tushunish orqali","logic"],
-   ["Boshqalar bilan muhokama qilish orqali","social"],
-   ["Maqsad qo‘yib, mustaqil ishlash orqali","leader"]
-  ]
- },
- {
-  q:"Do‘stlaring seni ko‘proq qanday ta’riflaydi?",
-  a:[
-   ["Faol va tashabbuskor","leader"],
-   ["Mehribon va samimiy","social"],
-   ["Qiziquvchan va ijodkor","creative"],
-   ["Mulohazali va sinchkov","logic"]
-  ]
- },
- {
-  q:"Biror narsani tushunmay qolding. Nima qilasan?",
-  a:[
-   ["Savol beraman va muhokama qilaman","social"],
-   ["Boshqa usulda sinab ko‘raman","creative"],
-   ["Ma’lumotlarni tekshiraman","logic"],
-   ["O‘zim izlanib, yechim topaman","leader"]
-  ]
- },
- {
-  q:"Senga qaysi vazifa qiziqroq?",
-  a:[
-   ["Jamoani boshqarish","leader"],
-   ["Yangi dizayn yoki loyiha yaratish","creative"],
-   ["Hisob-kitob va tahlil","logic"],
-   ["Odamlarga yordam berish","social"]
-  ]
- },
- {
-  q:"Kimdir fikringga qo‘shilmasa, nima qilasan?",
-  a:[
-   ["Uning fikrini ham tinglayman","social"],
-   ["Dalillar bilan tushuntiraman","logic"],
-   ["Yangi taklif bilan chiqaman","creative"],
-   ["O‘z fikrimni ishonch bilan himoya qilaman","leader"]
-  ]
- },
- {
-  q:"Katta maqsading bor. Qanday boshlaysan?",
-  a:[
-   ["Aniq reja tuzaman","leader"],
-   ["Turli imkoniyatlarni o‘ylayman","creative"],
-   ["Kerakli ma’lumotlarni yig‘aman","logic"],
-   ["Menga yordam berishi mumkin bo‘lganlar bilan gaplashaman","social"]
-  ]
- },
- {
-  q:"Qaysi muhitda o‘zingni qulay his qilasan?",
-  a:[
-   ["Do‘stlar va jamoa orasida","social"],
-   ["Erkin va ijodiy muhitda","creative"],
-   ["Tinch, tartibli joyda","logic"],
-   ["Mas’uliyatli vazifalar bor joyda","leader"]
-  ]
- },
- {
-  q:"Biror loyiha muvaffaqiyatsiz tugadi. Nima qilasan?",
-  a:[
-   ["Nima xato bo‘lganini tekshiraman","logic"],
-   ["Yangi yo‘l topaman","creative"],
-   ["Jamoa bilan maslahatlashaman","social"],
-   ["Qayta urinib, ishni boshqaraman","leader"]
-  ]
- },
- {
-  q:"Senga qanday maqtov yoqadi?",
-  a:[
-   ["Sen juda yaxshi g‘oya topding!","creative"],
-   ["Senga ishonish mumkin!","leader"],
-   ["Sen odamlarni yaxshi tushunasan!","social"],
-   ["Sen juda aqlli tahlil qilding!","logic"]
-  ]
- },
- {
-  q:"Yangi maktabga borsang, nima qilasan?",
-  a:[
-   ["Yangi do‘stlar orttiraman","social"],
-   ["Maktabni o‘rganib, tartibga moslashaman","logic"],
-   ["Faoliyatlarda tashabbus ko‘rsataman","leader"],
-   ["Yangi to‘garak va mashg‘ulotlarni sinab ko‘raman","creative"]
-  ]
- },
- {
-  q:"Qaysi ishni bajarish senga ko‘proq yoqadi?",
-  a:[
-   ["Boshqalarga tushuntirish va yordam berish","social"],
-   ["Biror narsani noldan yaratish","creative"],
-   ["Murakkab masalani yechish","logic"],
-   ["Ishni tashkil qilish","leader"]
-  ]
- },
- {
-  q:"Vaqting kam, vazifalaring ko‘p. Nima qilasan?",
-  a:[
-   ["Muhim ishlarni birinchi bajaraman","leader"],
-   ["Ishlarni tartib bilan ajrataman","logic"],
-   ["Yaqinlarimdan yordam so‘rayman","social"],
-   ["Tezroq bajarishning yangi usulini topaman","creative"]
-  ]
- },
- {
-  q:"Kelajakda qanday natijaga erishishni xohlaysan?",
-  a:[
-   ["Yangi ixtiro yoki loyiha yaratish","creative"],
-   ["Katta jamoaga rahbarlik qilish","leader"],
-   ["Murakkab fanlarni chuqur o‘rganish","logic"],
-   ["Odamlarga foyda keltirish","social"]
-  ]
- },
- {
-  q:"O‘zing haqingda nimani bilishni istaysan?",
-  a:[
-   ["Qanday qilib yaxshi yetakchi bo‘lishni","leader"],
-   ["Qanday qilib ijodkorligimni oshirishni","creative"],
-   ["Qanday qilib fikrlashimni kuchaytirishni","logic"],
-   ["Qanday qilib yaxshi munosabat qurishni","social"]
-  ]
- }
+{
+ cat:"🔢 SONLAR QONUNIYATI",
+ q:"Ketma-ketlikdagi keyingi sonni top: 3, 8, 15, 24, 35, ?",
+ v:"3 → 8 → 15 → 24 → 35 → ?",
+ a:["46","48","47","45"],c:1,
+ e:"Farqlar: +5, +7, +9, +11. Keyingi farq +13. 35 + 13 = 48."
+},
+{
+ cat:"🧩 MANTIQIY TOPISHMOQ",
+ q:"Bir xonada 4 ta burchak bor. Har bir burchakda bittadan mushuk o‘tiribdi. Har bir mushuk qarshisida 3 ta mushukni ko‘ryapti. Xonada jami nechta mushuk bor?",
+ v:"🐱　　　　　🐱<br><br>🐱　　　　　🐱",
+ a:["4","8","12","16"],c:0,
+ e:"Har burchakda bittadan mushuk. Ular bir-birini ko‘radi. Jami 4 ta."
+},
+{
+ cat:"⚖️ TAROZI MASALASI",
+ q:"3 ta bir xil ko‘rinishdagi qutidan bittasida og‘irroq tosh bor. Ikki pallali tarozida uni topish uchun eng kamida nechta tortish kerak?",
+ v:"📦　📦　📦　⚖️",
+ a:["3 ta","2 ta","1 ta","4 ta"],c:2,
+ e:"Birinchi qutini ikkinchisi bilan tortamiz. Agar teng bo‘lsa, og‘ir quti uchinchisi. Teng bo‘lmasa, og‘ir tomondagi quti. Bitta tortish yetadi."
+},
+{
+ cat:"🔍 DIQQAT SINOVI",
+ q:"Quyidagi qatorda nechta 7 raqami bor? 727177273777",
+ v:"<span style='letter-spacing:8px'>727177273777</span>",
+ a:["6 ta","7 ta","8 ta","9 ta"],c:1,
+ e:"Raqamlarni sanaymiz: 7, 7, 7, 7, 7, 7, 7. Jami 7 ta."
+},
+{
+ cat:"🧠 MANTIQ",
+ q:"Ali Validdan balandroq. Vali Sardordan balandroq. Eng past bo‘yli kim?",
+ v:"Ali > Vali > Sardor",
+ a:["Ali","Vali","Sardor","Aniqlab bo‘lmaydi"],c:2,
+ e:"Ali > Vali > Sardor. Demak, eng past bo‘yli Sardor."
+},
+{
+ cat:"🔢 SONLAR QONUNIYATI",
+ q:"Bo‘sh joyga qaysi son keladi? 1, 4, 9, 16, 25, ?",
+ v:"1　4　9　16　25　?",
+ a:["30","35","36","49"],c:2,
+ e:"Bu sonlar kvadratlar: 1², 2², 3², 4², 5². Keyingisi 6² = 36."
+},
+{
+ cat:"🚪 LABIRINT",
+ q:"Qahramon S dan E ga borishi kerak. Faqat yuqori, past, chap yoki o‘ngga yurishi mumkin. # — devor. Eng qisqa yo‘l necha qadam?",
+ v:"<div class='maze'>S . # . .<br>. . # . #<br># . . . .<br>. # # # .<br>. . . # E</div>",
+ a:["8","9","10","11"],c:2,
+ e:"Eng qisqa yo‘l: pastga, o‘ngga, pastga, o‘ngga, o‘ngga, yuqoriga, yuqoriga, o‘ngga, pastga, pastga. Jami 10 qadam."
+},
+{
+ cat:"🧮 MATEMATIK MANTIQ",
+ q:"5 ta mashina 5 daqiqada 5 ta detal ishlab chiqarsa, 100 ta mashina 100 ta detalni necha daqiqada ishlab chiqaradi?",
+ v:"🚗 × 5 → 5 daqiqada → 5 detal",
+ a:["100 daqiqa","20 daqiqa","5 daqiqa","1 daqiqa"],c:2,
+ e:"Har bir mashina 5 daqiqada bittadan detal ishlab chiqaradi. 100 ta mashina bir vaqtda 100 ta detalni 5 daqiqada ishlab chiqaradi."
+},
+{
+ cat:"🧩 TOPISHMOQ",
+ q:"Qaysi oyda 28 kun bor?",
+ v:"📅 12 OY",
+ a:["Faqat fevralda","Yanvar va fevralda","Barcha oylarda","Faqat kabisa yilida"],c:2,
+ e:"Barcha oylarda kamida 28 kun bor."
+},
+{
+ cat:"🔢 SONLAR QONUNIYATI",
+ q:"Agar 2 → 6, 3 → 12, 4 → 20 bo‘lsa, 5 → ?",
+ v:"2 → 6<br>3 → 12<br>4 → 20<br>5 → ?",
+ a:["25","30","35","32"],c:1,
+ e:"Qonuniyat: son × (son + 1). 5 × 6 = 30."
+},
+{
+ cat:"🧠 MANTIQIY XULOSA",
+ q:"Barcha qushlar tuxum qo‘yadi. Pingvin qush. Demak, qaysi xulosa to‘g‘ri?",
+ v:"🐦 + 🐧 + 🥚",
+ a:["Pingvin uchadi","Pingvin tuxum qo‘yadi","Pingvin baliq","Pingvin sut beradi"],c:1,
+ e:"Agar barcha qushlar tuxum qo‘ysa va pingvin qush bo‘lsa, pingvin ham tuxum qo‘yadi."
+},
+{
+ cat:"🪙 TANGALAR",
+ q:"Senda 3 ta tanga bor. Jami 15 000 so‘m. Tangalar 10 000, 5 000 va 1 000 so‘mliklardan iborat. Qaysi to‘plam to‘g‘ri?",
+ v:"🪙 + 🪙 + 🪙 = 15 000",
+ a:["10 000 + 5 000 + 1 000","5 000 + 5 000 + 5 000","10 000 + 1 000 + 1 000","5 000 + 5 000 + 1 000"],c:1,
+ e:"5 000 + 5 000 + 5 000 = 15 000. Birinchi variant 16 000 bo‘ladi."
+},
+{
+ cat:"🔍 DIQQAT",
+ q:"Quyidagi so‘zda nechta harf bor: MANTIQIY?",
+ v:"<span style='letter-spacing:5px'>M A N T I Q I Y</span>",
+ a:["6","7","8","9"],c:2,
+ e:"M-A-N-T-I-Q-I-Y — jami 8 ta harf."
+},
+{
+ cat:"🧠 MANTIQIY MASALA",
+ q:"Ota va o‘g‘ilning yoshlari yig‘indisi 50. Ota o‘g‘lidan 30 yosh katta. O‘g‘il necha yoshda?",
+ v:"👨 + 👦 = 50 yosh",
+ a:["10","15","20","25"],c:1,
+ e:"O‘g‘il 10 yosh bo‘lsa, ota 40 yosh bo‘ladi. Farq 30, yig‘indi 50. To‘g‘ri javob 10 yosh. Diqqat: variantlarda 10 bor.",
+},
+{
+ cat:"🔢 KETMA-KETLIK",
+ q:"Ketma-ketlikni davom ettir: 1, 1, 2, 3, 5, 8, ?",
+ v:"1 → 1 → 2 → 3 → 5 → 8 → ?",
+ a:["11","12","13","15"],c:2,
+ e:"Har bir son oldingi ikkita son yig‘indisi: 5 + 8 = 13."
+},
+{
+ cat:"🧩 MANTIQ",
+ q:"Stolda 6 ta sham yonib turibdi. 2 tasi o‘chirildi. Bir necha soatdan keyin nechta sham qoladi?",
+ v:"🕯️ 🕯️ 🕯️ 🕯️ 🕯️ 🕯️",
+ a:["6 ta","4 ta","2 ta","0 ta"],c:2,
+ e:"Yonib turgan 4 ta sham erib tugashi mumkin, o‘chirilgan 2 ta sham esa qoladi."
+},
+{
+ cat:"🚪 LABIRINT",
+ q:"Robot faqat oldinga yuradi va chapga burila oladi. U sharqqa qarab turibdi. Ikki marta chapga burilsa, qaysi tomonga qaraydi?",
+ v:"⬆️ SHIMOL　➡️ SHARQ<br>⬅️ G‘ARB　⬇️ JANUB",
+ a:["Shimol","Janub","G‘arb","Sharq"],c:2,
+ e:"Sharqdan chapga burilsa shimolga, yana chapga burilsa g‘arbga qaraydi."
+},
+{
+ cat:"⚖️ MANTIQIY TAROZI",
+ q:"8 ta bir xil ko‘rinishdagi to‘pdan bittasi boshqalaridan yengil. Ikki pallali tarozida eng kamida nechta tortishda topish mumkin?",
+ v:"⚽ ⚽ ⚽ ⚽ ⚽ ⚽ ⚽ ⚽",
+ a:["1 ta","2 ta","3 ta","4 ta"],c:1,
+ e:"3 ta to‘pni 3 ta to‘p bilan torting. Teng bo‘lsa, yengil to‘p qolgan 2 tasida; teng bo‘lmasa, yengil tomondagi 3 tasida. Keyin bitta yoki ikkita tortishda topiladi. Ikki tortish yetadi."
+},
+{
+ cat:"🔢 SONLI MANTIQ",
+ q:"Agar 1 ta mushuk 1 ta sichqonni 1 daqiqada tutsa, 5 ta mushuk 5 ta sichqonni necha daqiqada tutadi?",
+ v:"🐱 × 5　🐭 × 5",
+ a:["1 daqiqa","5 daqiqa","10 daqiqa","25 daqiqa"],c:0,
+ e:"Har bir mushuk bittadan sichqonni bir daqiqada tutadi. Barchasi bir vaqtda ishlaydi."
+},
+{
+ cat:"🏁 YAKUNIY BOSHQOTIRMA",
+ q:"Poygada sen ikkinchi o‘rindagi yuguruvchini quvib o‘tding. Endi nechanchi o‘rindasan?",
+ v:"🥇 🏃　🥈 🏃　🥉 🏃",
+ a:["Birinchi","Ikkinchi","Uchinchi","To‘rtinchi"],c:1,
+ e:"Ikkinchi o‘rindagi yuguruvchini quvib o‘tsang, uning o‘rnini egallaysan. Demak, ikkinchisan."
+}
 ];
 
-const profiles={
- logic:{
-  title:"Tahlilchi va mantiqiy fikrlovchi 🔍",
-  icon:"🧩",
-  summary:"Javoblaringda tahlil qilish, sabablarni izlash va masalalarni tartibli hal qilishga moyillik ko‘rindi.",
-  strengths:"Sinchkovlik, kuzatuvchanlik, mantiqiy fikrlash va muammolarni bosqichma-bosqich o‘rganish.",
-  growth:"Ba’zan faqat mukammal yechim kutib qolmaslik, tezroq tajriba qilish va fikringni boshqalarga tushuntirish foydali.",
-  advice:"Shaxmat, matematika, dasturlash, robototexnika va mantiqiy masalalarni sinab ko‘r."
- },
- creative:{
-  title:"Ijodkor va g‘oyalar yaratuvchisi 🎨",
-  icon:"💡",
-  summary:"Javoblaring yangi g‘oyalar, tasavvur va noodatiy yechimlarga qiziqishingni ko‘rsatdi.",
-  strengths:"Tasavvur, yangicha qarash, qiziquvchanlik va turli imkoniyatlarni ko‘ra olish.",
-  growth:"G‘oyalarni oxirigacha amalga oshirish, reja tuzish va natijani tekshirish ustida ishlashing mumkin.",
-  advice:"Dizayn, animatsiya, video montaj, sayt yaratish va yangi loyihalarni sinab ko‘r."
- },
- social:{
-  title:"Muloqotchi va hamdard inson 🤝",
-  icon:"❤️",
-  summary:"Javoblaring odamlarni tinglash, tushunish va jamoada ishlashga moyilligingni ko‘rsatdi.",
-  strengths:"Muloqot, hamkorlik, boshqalarning fikrini tinglash va yordam berishga intilish.",
-  growth:"O‘z fikringni ham ochiq aytish, kerak bo‘lsa muloyim tarzda rad etish va mustaqil qaror qilishni mashq qil.",
-  advice:"Jamoaviy loyihalar, taqdimotlar, debatlar va ko‘ngilli ishlarda qatnash."
- },
- leader:{
-  title:"Tashabbuskor va tashkilotchi 🚀",
-  icon:"👑",
-  summary:"Javoblaring maqsad qo‘yish, mas’uliyat olish va ishlarni tashkil etishga moyilligingni ko‘rsatdi.",
-  strengths:"Tashabbus, rejalashtirish, mas’uliyat, qaror qabul qilish va boshqalarni ruhlantirish.",
-  growth:"Boshqalarning fikrini tinglash, vazifalarni bo‘lishish va sabr bilan ishlashni rivojlantir.",
-  advice:"Kichik jamoa loyihalarini boshqar, tadbir tashkil qil va o‘z oldingga aniq maqsadlar qo‘y."
- }
-};
+let index=0,score=0,right=0,time=30,timer=null,locked=false,logs=[],name="";
 
-let index=0,selected=null,results={logic:0,creative:0,social:0,leader:0},student="";
-
-function startTest(){
- student=document.getElementById("studentName").value.trim()||"Do‘stim";
- index=0;
- results={logic:0,creative:0,social:0,leader:0};
+function startGame(){
+ name=document.getElementById("studentName").value.trim()||"Ishtirokchi";
+ index=0;score=0;right=0;logs=[];
  document.getElementById("start").classList.add("hidden");
  document.getElementById("result").classList.add("hidden");
- document.getElementById("test").classList.remove("hidden");
- renderQuestion();
+ document.getElementById("game").classList.remove("hidden");
+ render();
 }
-
-function renderQuestion(){
- selected=null;
+function render(){
+ clearInterval(timer);locked=false;time=30;
  const q=questions[index];
  document.getElementById("counter").textContent=`SAVOL ${index+1} / 20`;
- document.getElementById("percent").textContent=Math.round((index+1)/20*100)+"%";
- document.getElementById("progress").style.width=((index+1)/20*100)+"%";
+ document.getElementById("score").textContent=score;
+ document.getElementById("category").textContent=q.cat;
  document.getElementById("question").textContent=q.q;
- document.getElementById("next").disabled=true;
- document.getElementById("next").textContent=index===19?"NATIJANI KO‘RISH →":"DAVOM ETISH →";
-
- const box=document.getElementById("options");
+ document.getElementById("visual").innerHTML=q.v;
+ document.getElementById("progress").style.width=(index/20*100)+"%";
+ document.getElementById("feedback").classList.add("hidden");
+ document.getElementById("next").classList.add("hidden");
+ const box=document.getElementById("answers");
  box.innerHTML="";
- q.a.forEach((answer,i)=>{
-  const btn=document.createElement("button");
-  btn.className="option";
-  btn.textContent=["A. ","B. ","C. ","D. "][i]+answer[0];
-  btn.onclick=()=>{
-   selected=i;
-   [...box.children].forEach(x=>x.classList.remove("selected"));
-   btn.classList.add("selected");
-   document.getElementById("next").disabled=false;
-  };
-  box.appendChild(btn);
+ q.a.forEach((a,i)=>{
+  const b=document.createElement("button");
+  b.className="answer";
+  b.innerHTML=`<span class="letter">${["A","B","C","D"][i]}</span><span>${a}</span>`;
+  b.onclick=()=>choose(i);
+  box.appendChild(b);
  });
+ updateTimer();
+ timer=setInterval(()=>{
+  time--;updateTimer();
+  if(time<=0)choose(-1);
+ },1000);
 }
-
+function updateTimer(){
+ const t=document.getElementById("timer");
+ t.textContent="⏱ "+time+"s";
+ t.classList.toggle("urgent",time<=5);
+}
+function choose(choice){
+ if(locked)return;
+ locked=true;clearInterval(timer);
+ const q=questions[index],correct=choice===q.c;
+ const buttons=[...document.getElementById("answers").children];
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.c)b.classList.add("correct");
+  if(i===choice&&!correct)b.classList.add("wrong");
+ });
+ let earned=0;
+ if(correct){right++;earned=100+time*10;score+=earned}
+ logs.push({choice,correct});
+ document.getElementById("score").textContent=score;
+ const f=document.getElementById("feedback");
+ f.classList.remove("hidden");
+ f.innerHTML=correct
+ ?`<strong>🎉 TO‘G‘RI! +${earned} BALL</strong>${q.e}`
+ :`<strong>❌ ${choice===-1?"VAQT TUGADI":"NOTO‘G‘RI JAVOB"}</strong>To‘g‘ri javob: <b>${q.a[q.c]}</b><br>${q.e}`;
+ const n=document.getElementById("next");
+ n.textContent=index===19?"NATIJANI KO‘RISH 🏆":"KEYINGI SAVOL →";
+ n.classList.remove("hidden");
+}
 function nextQuestion(){
- if(selected===null)return;
- const category=questions[index].a[selected][1];
- results[category]++;
  index++;
- if(index<questions.length)renderQuestion();
+ if(index<20)render();
  else showResult();
 }
-
 function showResult(){
- document.getElementById("test").classList.add("hidden");
+ document.getElementById("game").classList.add("hidden");
  document.getElementById("result").classList.remove("hidden");
-
- const sorted=Object.entries(results).sort((a,b)=>b[1]-a[1]);
- const main=profiles[sorted[0][0]];
- const second=profiles[sorted[1][0]];
-
- document.getElementById("resultIcon").textContent=main.icon;
- document.getElementById("greeting").textContent=student+", sening natijang!";
- document.getElementById("type").textContent=main.title;
- document.getElementById("summary").textContent=main.summary;
- document.getElementById("strengths").textContent=main.strengths;
- document.getElementById("growth").textContent=main.growth;
- document.getElementById("advice").textContent=main.advice+
- " Shuningdek, "+second.title.toLowerCase()+" yo‘nalishidagi jihatlaringni ham rivojlantirishing mumkin.";
-
- const labels={
-  logic:"🔍 Mantiqiy fikrlash",
-  creative:"💡 Ijodkorlik",
-  social:"❤️ Muloqot va hamkorlik",
-  leader:"👑 Tashabbuskorlik"
- };
-
- document.getElementById("scores").innerHTML=
- sorted.map(([key,value])=>`
- <div style="margin:13px 0">
-  <b>${labels[key]}</b>
-  <span style="float:right">${value} / 20</span>
-  <div class="bar"><div style="width:${value/20*100}%"></div></div>
- </div>
+ document.getElementById("finalscore").textContent=score;
+ document.getElementById("rightcount").textContent=right;
+ document.getElementById("greeting").textContent=name+", natijang tayyor!";
+ let level,message,icon;
+ if(right>=18){level="🧠 GENIY DARAJA";message="Ajoyib! Sen murakkab mantiqiy masalalarni juda yaxshi yechding.";icon="👑"}
+ else if(right>=15){level="🥇 MASTER";message="Juda kuchli natija! Mantiqiy fikrlashing yaxshi rivojlangan.";icon="🏆"}
+ else if(right>=11){level="🥈 ZUKKO";message="Yaxshi natija! Yana mashq qilsang, eng yuqori darajaga chiqasan.";icon="🧠"}
+ else if(right>=7){level="🥉 IZLANUVCHI";message="Yaxshi urinish! Xatolaringni tahlil qil va yana urinib ko‘r.";icon="🔍"}
+ else{level="🌱 BOSHLANG‘ICH";message="Har bir boshqotirma miyangni mashq qildiradi. Taslim bo‘lma!";icon="💪"}
+ document.getElementById("level").textContent=level;
+ document.getElementById("message").textContent=message;
+ document.getElementById("resultIcon").textContent=icon;
+ document.getElementById("review").innerHTML=
+ "<h3>📋 JAVOBLAR TAHLILI</h3>"+
+ questions.map((q,i)=>`
+ <div>${logs[i].correct?"✅":"❌"} <b>${i+1}. ${q.q}</b><br>
+ To‘g‘ri javob: <b>${q.a[q.c]}</b><br>
+ <small>${q.e}</small></div>
  `).join("");
 }
-
 function restart(){
  document.getElementById("result").classList.add("hidden");
  document.getElementById("start").classList.remove("hidden");
