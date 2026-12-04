@@ -4,384 +4,268 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOGIC BATTLE — 5–6-sinf</title>
+<title>REAL LIFE CHALLENGE</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:16px;color:white;font-family:Arial,sans-serif;
- background:radial-gradient(circle at 10% 10%,#553a9d,transparent 35%),
- linear-gradient(135deg,#111329,#172c55);
- min-height:100vh
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#10152d,#202c52);
+ color:white;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;padding:20px
 }
-.app{max-width:950px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
-.logo{font-size:22px;font-weight:900}.logo span{color:#ffcf4a}
-.tag{background:#ffffff20;padding:9px 13px;border-radius:20px;font-size:13px}
+.app{width:100%;max-width:750px}
 .card{
- background:#ffffff12;border:1px solid #ffffff25;
- border-radius:24px;padding:clamp(18px,4vw,32px);
- box-shadow:0 15px 45px #0005
+ background:#fff;color:#17213d;border-radius:25px;
+ padding:30px;box-shadow:0 20px 60px #0005
 }
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tag{background:#edf0ff;color:#3949ab;padding:9px 14px;border-radius:30px;font-weight:bold}
+h1{font-size:34px;margin:20px 0 10px}
+.subtitle{color:#69738e;line-height:1.6}
+.btn{
+ border:0;border-radius:14px;padding:15px 20px;
+ background:#5b5ce2;color:white;font-weight:bold;
+ font-size:16px;cursor:pointer;width:100%;margin-top:15px
+}
+.btn:hover{filter:brightness(1.08)}
+.progress{height:9px;background:#e9ebf5;border-radius:20px;margin:20px 0;overflow:hidden}
+.progress div{height:100%;background:#5b5ce2;width:0%;transition:.3s}
+.question{font-size:24px;line-height:1.4;font-weight:bold;margin:24px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{
+ border:2px solid #e5e8f2;border-radius:15px;padding:16px;
+ font-size:16px;font-weight:bold;text-align:left;
+ background:white;color:#202b49;cursor:pointer;min-height:65px
+}
+.option:hover:not(:disabled){border-color:#5b5ce2;background:#f3f3ff}
+.option:disabled{cursor:default}
+.option.correct{border-color:#16a36a;background:#e7f8ef;color:#087a4b}
+.option.wrong{border-color:#e04d59;background:#fff0f1;color:#bd2835}
+.timer{font-size:20px;font-weight:bold;color:#e05252}
+.feedback{font-weight:bold;font-size:20px;text-align:center;margin-top:20px;min-height:28px}
+.hidden{display:none}
 .center{text-align:center}
-.hidden{display:none!important}
-.hero{font-size:76px;margin:15px}
-h1{font-size:clamp(30px,6vw,49px);margin:12px}
-p{color:#d8d5ef;line-height:1.65}
-.primary{
- border:0;background:#ffcf4a;color:#21183f;
- padding:15px 24px;border-radius:13px;font-weight:900;
- font-size:15px;cursor:pointer
-}
-.primary:disabled{opacity:.4;cursor:not-allowed}
-.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 0}
-.stat{background:#ffffff17;padding:12px;border-radius:12px}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.progress{height:9px;background:#ffffff25;border-radius:20px;overflow:hidden;margin:20px 0}
-.progress div{height:100%;background:#ffcf4a;width:0;transition:.3s}
-.question{font-size:clamp(21px,4vw,30px);line-height:1.4}
-.visual{
- min-height:150px;background:#171d45;border-radius:18px;
- margin:18px 0;padding:18px;display:flex;align-items:center;
- justify-content:center;text-align:center;font-size:clamp(25px,5vw,42px);
- line-height:1.5;overflow:auto
-}
-.visual .small{font-size:18px}
-.visual table{border-collapse:collapse;font-size:24px}
-.visual td{border:2px solid #8b84c5;padding:9px 15px}
-.visual .maze{font-family:monospace;font-size:clamp(18px,4vw,26px);line-height:1.4;letter-spacing:3px;white-space:pre}
-.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.answer{
- min-height:67px;padding:14px;border:0;border-radius:14px;
- color:white;font-weight:bold;text-align:left;cursor:pointer;
- display:flex;align-items:center;gap:11px;line-height:1.4
-}
-.answer:nth-child(1){background:#e84c78}
-.answer:nth-child(2){background:#367fe4}
-.answer:nth-child(3){background:#1b9b78}
-.answer:nth-child(4){background:#8158d8}
-.answer:disabled{opacity:1;cursor:default}
-.answer.correct{outline:4px solid #a4ffd0}
-.answer.wrong{outline:4px solid #ffb5c9}
-.letter{background:#ffffff30;padding:8px 11px;border-radius:8px}
-.timer{background:#ffffff20;padding:10px 14px;border-radius:12px;font-weight:bold}
-.urgent{background:#e84c78}
-.feedback{background:#ffffff18;padding:17px;border-radius:14px;margin-top:18px;line-height:1.6}
-.feedback strong{display:block;font-size:19px;margin-bottom:6px}
-.nextrow{text-align:right;margin-top:18px}
-.resultscore{font-size:76px;font-weight:900;color:#ffcf4a}
-.review{display:grid;gap:10px;text-align:left;margin-top:22px}
-.review div{background:#ffffff15;padding:13px;border-radius:12px;line-height:1.6}
-.nameinput{
- width:100%;max-width:400px;padding:14px;border-radius:12px;
- border:1px solid #ffffff40;background:#ffffff15;color:white;font-size:16px
-}
-.nameinput::placeholder{color:#ccc}
-@media(max-width:600px){
- body{padding:10px}.card{padding:17px}
- .answers{grid-template-columns:1fr}
- .visual{min-height:125px}
+.big{font-size:60px;margin:10px}
+.score{font-size:50px;font-weight:900;color:#5b5ce2}
+.small{color:#75809a;font-size:14px}
+@media(max-width:520px){
+ .card{padding:22px}
+ h1{font-size:27px}
+ .question{font-size:20px}
+ .options{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 <div class="app">
-<header>
- <div class="logo">🧠 <span>LOGIC BATTLE</span></div>
- <div class="tag">LEVEL 5–6 · 20 SAVOL</div>
-</header>
-
-<section id="start" class="card center">
- <div class="hero">🔐</div>
- <div class="tag">SENING MIYANG QANCHALIK TEZ ISHLAYDI?</div>
- <h1>LOGIC <span style="color:#ffcf4a">BATTLE</span></h1>
- <p>
- 20 ta murakkab boshqotirma. Har bir savol seni fikrlashga,
- kuzatishga va to‘g‘ri qaror qabul qilishga majbur qiladi.
- Bu yerda shoshilish emas, aqlli fikrlash muhim!
- </p>
- <input id="studentName" class="nameinput" placeholder="Ismingni yoz..." maxlength="30">
- <div class="stats">
-  <div class="stat">🧩 20 topshiriq</div>
-  <div class="stat">⏱️ 30 soniya</div>
-  <div class="stat">🏆 2000 ball</div>
-  <div class="stat">🔥 Qiyin daraja</div>
- </div>
- <button class="primary" onclick="startGame()">BOSHLASH →</button>
- <p class="small">Har bir savolda bitta to‘g‘ri javob bor.</p>
-</section>
-
-<section id="game" class="card hidden">
- <div class="topline">
-  <b id="counter">SAVOL 1 / 20</b>
-  <div>
-   <span class="tag">⭐ <b id="score">0</b></span>
-   <span class="timer" id="timer">30s</span>
+ <div class="card" id="start">
+  <div class="center">
+   <div class="big">🧠⚡</div>
+   <div class="tag">5–6-SINF O‘QUVCHILARI UCHUN</div>
+   <h1>REAL LIFE<br>CHALLENGE</h1>
+   <p class="subtitle">Hayotiy vaziyatlarda qanchalik aqlli, tezkor va topqir ekaningni sinab ko‘r!</p>
+   <p>🎯 20 ta savol</p>
+   <p>⏱ Har bir savolga 25 soniya</p>
+   <p>🏆 Har bir to‘g‘ri javob uchun 10 ball</p>
+   <p>🤫 To‘g‘ri javoblar test davomida ko‘rsatilmaydi</p>
+   <button class="btn" onclick="begin()">BOSHLASH 🚀</button>
   </div>
  </div>
- <div class="progress"><div id="progress"></div></div>
- <div class="tag" id="category">MANTIQ</div>
- <h2 class="question" id="question"></h2>
- <div class="visual" id="visual"></div>
- <div class="answers" id="answers"></div>
- <div id="feedback" class="feedback hidden"></div>
- <div class="nextrow">
-  <button id="next" class="primary hidden" onclick="nextQuestion()">KEYINGISI →</button>
- </div>
-</section>
 
-<section id="result" class="card center hidden">
- <div class="hero" id="resultIcon">🏆</div>
- <div class="tag">SENING NATIJANG</div>
- <h1 id="greeting">Ajoyib!</h1>
- <div class="resultscore" id="finalscore">0</div>
- <h2 id="level"></h2>
- <p id="message"></p>
- <h3>To‘g‘ri javoblar: <span id="rightcount"></span>/20</h3>
- <div class="review" id="review"></div>
- <br>
- <button class="primary" onclick="restart()">QAYTA URINISH ↻</button>
-</section>
+ <div class="card hidden" id="game">
+  <div class="top">
+   <span class="tag" id="counter">1 / 20</span>
+   <span class="tag">⭐ <span id="score">0</span> ball</span>
+   <span class="timer">⏱ <span id="time">25</span>s</span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="btn hidden" id="next" onclick="nextQuestion()">KEYINGI SAVOL →</button>
+ </div>
+
+ <div class="card hidden center" id="result">
+  <div class="big">🏆</div>
+  <h1>CHALLENGE YAKUNLANDI!</h1>
+  <p class="subtitle">Sening natijang:</p>
+  <div class="score" id="finalScore">0</div>
+  <p id="message"></p>
+  <p class="small" id="correctCount"></p>
+  <button class="btn" onclick="restart()">QAYTA O‘YNASH 🔄</button>
+ </div>
 </div>
 
 <script>
 const questions=[
 {
- cat:"🔢 SONLAR QONUNIYATI",
- q:"Ketma-ketlikdagi keyingi sonni top: 3, 8, 15, 24, 35, ?",
- v:"3 → 8 → 15 → 24 → 35 → ?",
- a:["46","48","47","45"],c:1,
- e:"Farqlar: +5, +7, +9, +11. Keyingi farq +13. 35 + 13 = 48."
+ q:"Do‘konga 20 000 so‘m bilan kirding. 7 500 so‘mlik mahsulot olding. Sotuvchi senga qancha qaytim berishi kerak?",
+ a:["10 000 so‘m","12 500 so‘m","13 500 so‘m","14 500 so‘m"],c:1
 },
 {
- cat:"🧩 MANTIQIY TOPISHMOQ",
- q:"Bir xonada 4 ta burchak bor. Har bir burchakda bittadan mushuk o‘tiribdi. Har bir mushuk qarshisida 3 ta mushukni ko‘ryapti. Xonada jami nechta mushuk bor?",
- v:"🐱　　　　　🐱<br><br>🐱　　　　　🐱",
- a:["4","8","12","16"],c:0,
- e:"Har burchakda bittadan mushuk. Ular bir-birini ko‘radi. Jami 4 ta."
+ q:"Avtobusda 10 kishi bor edi. Birinchi bekatda 3 kishi tushdi, 5 kishi chiqdi. Endi avtobusda nechta yo‘lovchi bor?",
+ a:["8","12","15","18"],c:1
 },
 {
- cat:"⚖️ TAROZI MASALASI",
- q:"3 ta bir xil ko‘rinishdagi qutidan bittasida og‘irroq tosh bor. Ikki pallali tarozida uni topish uchun eng kamida nechta tortish kerak?",
- v:"📦　📦　📦　⚖️",
- a:["3 ta","2 ta","1 ta","4 ta"],c:2,
- e:"Birinchi qutini ikkinchisi bilan tortamiz. Agar teng bo‘lsa, og‘ir quti uchinchisi. Teng bo‘lmasa, og‘ir tomondagi quti. Bitta tortish yetadi."
+ q:"Telefoning quvvati 20%. Har soatda 10% quvvat sarflansa, 2 soatdan keyin necha foiz qoladi?",
+ a:["5%","0%","10%","15%"],c:1
 },
 {
- cat:"🔍 DIQQAT SINOVI",
- q:"Quyidagi qatorda nechta 7 raqami bor? 727177273777",
- v:"<span style='letter-spacing:8px'>727177273777</span>",
- a:["6 ta","7 ta","8 ta","9 ta"],c:1,
- e:"Raqamlarni sanaymiz: 7, 7, 7, 7, 7, 7, 7. Jami 7 ta."
+ q:"Sinfda 30 o‘quvchi bor. Ularning yarmi futbolni yoqtiradi. Futbolni yoqtirmaydiganlar nechta?",
+ a:["10","12","15","20"],c:2
 },
 {
- cat:"🧠 MANTIQ",
- q:"Ali Validdan balandroq. Vali Sardordan balandroq. Eng past bo‘yli kim?",
- v:"Ali > Vali > Sardor",
- a:["Ali","Vali","Sardor","Aniqlab bo‘lmaydi"],c:2,
- e:"Ali > Vali > Sardor. Demak, eng past bo‘yli Sardor."
+ q:"Soat 14:45 da dars boshlandi. Dars 45 daqiqa davom etdi. Dars qachon tugaydi?",
+ a:["15:15","15:30","15:45","16:00"],c:1
 },
 {
- cat:"🔢 SONLAR QONUNIYATI",
- q:"Bo‘sh joyga qaysi son keladi? 1, 4, 9, 16, 25, ?",
- v:"1　4　9　16　25　?",
- a:["30","35","36","49"],c:2,
- e:"Bu sonlar kvadratlar: 1², 2², 3², 4², 5². Keyingisi 6² = 36."
+ q:"Sen poygada ikkinchi o‘rindagi yuguruvchini quvib o‘tding. Endi nechanchi o‘rindasan?",
+ a:["Birinchi","Ikkinchi","Uchinchi","To‘rtinchi"],c:1
 },
 {
- cat:"🚪 LABIRINT",
- q:"Qahramon S dan E ga borishi kerak. Faqat yuqori, past, chap yoki o‘ngga yurishi mumkin. # — devor. Eng qisqa yo‘l necha qadam?",
- v:"<div class='maze'>S . # . .<br>. . # . #<br># . . . .<br>. # # # .<br>. . . # E</div>",
- a:["8","9","10","11"],c:2,
- e:"Eng qisqa yo‘l: pastga, o‘ngga, pastga, o‘ngga, o‘ngga, yuqoriga, yuqoriga, o‘ngga, pastga, pastga. Jami 10 qadam."
+ q:"Bir oilada 4 ta qiz bor. Har bir qizning bittadan akasi bor. Oilada jami nechta farzand bor?",
+ a:["4","5","8","9"],c:1
 },
 {
- cat:"🧮 MATEMATIK MANTIQ",
- q:"5 ta mashina 5 daqiqada 5 ta detal ishlab chiqarsa, 100 ta mashina 100 ta detalni necha daqiqada ishlab chiqaradi?",
- v:"🚗 × 5 → 5 daqiqada → 5 detal",
- a:["100 daqiqa","20 daqiqa","5 daqiqa","1 daqiqa"],c:2,
- e:"Har bir mashina 5 daqiqada bittadan detal ishlab chiqaradi. 100 ta mashina bir vaqtda 100 ta detalni 5 daqiqada ishlab chiqaradi."
+ q:"Xonada 3 ta chiroq va tashqarida ularni boshqaradigan 3 ta kalit bor. Xonaga faqat bir marta kirish mumkin. Qaysi usul bilan kalitlarni chiroqlarga moslashtirish mumkin?",
+ a:["Faqat taxmin qilish","Chiroqlarni sindirish","Kalitlarni turli vaqt yoqib, issiqligini tekshirish","Buni aniqlab bo‘lmaydi"],c:2
 },
 {
- cat:"🧩 TOPISHMOQ",
- q:"Qaysi oyda 28 kun bor?",
- v:"📅 12 OY",
- a:["Faqat fevralda","Yanvar va fevralda","Barcha oylarda","Faqat kabisa yilida"],c:2,
- e:"Barcha oylarda kamida 28 kun bor."
+ q:"Bir kilogramm paxta og‘irmi yoki bir kilogramm temir?",
+ a:["Paxta","Temir","Ikkalasi teng","Paxta ikki baravar og‘ir"],c:2
 },
 {
- cat:"🔢 SONLAR QONUNIYATI",
- q:"Agar 2 → 6, 3 → 12, 4 → 20 bo‘lsa, 5 → ?",
- v:"2 → 6<br>3 → 12<br>4 → 20<br>5 → ?",
- a:["25","30","35","32"],c:1,
- e:"Qonuniyat: son × (son + 1). 5 × 6 = 30."
+ q:"Senda 5 ta olma bor. 2 tasini do‘stingga berding. O‘zingda nechta olma qoldi?",
+ a:["2","3","5","7"],c:1
 },
 {
- cat:"🧠 MANTIQIY XULOSA",
- q:"Barcha qushlar tuxum qo‘yadi. Pingvin qush. Demak, qaysi xulosa to‘g‘ri?",
- v:"🐦 + 🐧 + 🥚",
- a:["Pingvin uchadi","Pingvin tuxum qo‘yadi","Pingvin baliq","Pingvin sut beradi"],c:1,
- e:"Agar barcha qushlar tuxum qo‘ysa va pingvin qush bo‘lsa, pingvin ham tuxum qo‘yadi."
+ q:"Elektr poyezdi shimolga qarab ketmoqda. Shamol janubga esmoqda. Poyezd tutuni qaysi tomonga ketadi?",
+ a:["Shimolga","Janubga","Sharqqa","Elektr poyezdida tutun bo‘lmaydi"],c:3
 },
 {
- cat:"🪙 TANGALAR",
- q:"Senda 3 ta tanga bor. Jami 15 000 so‘m. Tangalar 10 000, 5 000 va 1 000 so‘mliklardan iborat. Qaysi to‘plam to‘g‘ri?",
- v:"🪙 + 🪙 + 🪙 = 15 000",
- a:["10 000 + 5 000 + 1 000","5 000 + 5 000 + 5 000","10 000 + 1 000 + 1 000","5 000 + 5 000 + 1 000"],c:1,
- e:"5 000 + 5 000 + 5 000 = 15 000. Birinchi variant 16 000 bo‘ladi."
+ q:"Bir kishi 10-qavatda yashaydi. Har kuni lift bilan 7-qavatgacha chiqib, qolganini piyoda yuradi. Yomg‘irli kuni esa 10-qavatgacha chiqadi. Nima sababdan?",
+ a:["Lift buzilgan","Uning bo‘yi past, yomg‘irda soyaboni bilan yuqori tugmaga yetadi","U sport bilan shug‘ullanadi","U 7-qavatda ishlaydi"],c:1
 },
 {
- cat:"🔍 DIQQAT",
- q:"Quyidagi so‘zda nechta harf bor: MANTIQIY?",
- v:"<span style='letter-spacing:5px'>M A N T I Q I Y</span>",
- a:["6","7","8","9"],c:2,
- e:"M-A-N-T-I-Q-I-Y — jami 8 ta harf."
+ q:"Bir daftar 4 000 so‘m turadi. 3 ta daftar qancha turadi?",
+ a:["8 000","10 000","12 000","14 000"],c:2
 },
 {
- cat:"🧠 MANTIQIY MASALA",
- q:"Ota va o‘g‘ilning yoshlari yig‘indisi 50. Ota o‘g‘lidan 30 yosh katta. O‘g‘il necha yoshda?",
- v:"👨 + 👦 = 50 yosh",
- a:["10","15","20","25"],c:1,
- e:"O‘g‘il 10 yosh bo‘lsa, ota 40 yosh bo‘ladi. Farq 30, yig‘indi 50. To‘g‘ri javob 10 yosh. Diqqat: variantlarda 10 bor.",
+ q:"Bir xonada 5 ta sham yonib turibdi. 2 tasini o‘chirding. Ertalab nechta sham qoladi?",
+ a:["0","2","3","5"],c:1
 },
 {
- cat:"🔢 KETMA-KETLIK",
- q:"Ketma-ketlikni davom ettir: 1, 1, 2, 3, 5, 8, ?",
- v:"1 → 1 → 2 → 3 → 5 → 8 → ?",
- a:["11","12","13","15"],c:2,
- e:"Har bir son oldingi ikkita son yig‘indisi: 5 + 8 = 13."
+ q:"Sen yo‘lda 3 ta odamni ko‘rding: biri shifokor, biri o‘qituvchi, biri haydovchi. Ularning hammasi yomg‘irda soyabonsiz yuribdi, lekin sochlari ho‘l bo‘lmadi. Nega?",
+ a:["Yomg‘ir yog‘magan","Ular bosh kiyim kiygan","Ular kal edi","Ular uyda edi"],c:2
 },
 {
- cat:"🧩 MANTIQ",
- q:"Stolda 6 ta sham yonib turibdi. 2 tasi o‘chirildi. Bir necha soatdan keyin nechta sham qoladi?",
- v:"🕯️ 🕯️ 🕯️ 🕯️ 🕯️ 🕯️",
- a:["6 ta","4 ta","2 ta","0 ta"],c:2,
- e:"Yonib turgan 4 ta sham erib tugashi mumkin, o‘chirilgan 2 ta sham esa qoladi."
+ q:"Bir ishchi 1 soatda 4 ta quti tayyorlaydi. 3 soatda nechta quti tayyorlaydi?",
+ a:["7","10","12","15"],c:2
 },
 {
- cat:"🚪 LABIRINT",
- q:"Robot faqat oldinga yuradi va chapga burila oladi. U sharqqa qarab turibdi. Ikki marta chapga burilsa, qaysi tomonga qaraydi?",
- v:"⬆️ SHIMOL　➡️ SHARQ<br>⬅️ G‘ARB　⬇️ JANUB",
- a:["Shimol","Janub","G‘arb","Sharq"],c:2,
- e:"Sharqdan chapga burilsa shimolga, yana chapga burilsa g‘arbga qaraydi."
+ q:"Senda 2 litrli va 5 litrli idish bor. Suvni o‘lchash uchun faqat shu idishlardan foydalanasan. 1 litr suvni qanday o‘lchash mumkin?",
+ a:["2 litrli idishni to‘ldirib, 5 litrli idishga quyish","5 litrli idishni to‘ldirib, 2 litrli idishga ikki marta quyish","Buni o‘lchab bo‘lmaydi","Ikkala idishni ham to‘ldirish"],c:1
 },
 {
- cat:"⚖️ MANTIQIY TAROZI",
- q:"8 ta bir xil ko‘rinishdagi to‘pdan bittasi boshqalaridan yengil. Ikki pallali tarozida eng kamida nechta tortishda topish mumkin?",
- v:"⚽ ⚽ ⚽ ⚽ ⚽ ⚽ ⚽ ⚽",
- a:["1 ta","2 ta","3 ta","4 ta"],c:1,
- e:"3 ta to‘pni 3 ta to‘p bilan torting. Teng bo‘lsa, yengil to‘p qolgan 2 tasida; teng bo‘lmasa, yengil tomondagi 3 tasida. Keyin bitta yoki ikkita tortishda topiladi. Ikki tortish yetadi."
+ q:"Bir haftada 7 kun bor. 2 haftada nechta kun bo‘ladi?",
+ a:["12","13","14","15"],c:2
 },
 {
- cat:"🔢 SONLI MANTIQ",
- q:"Agar 1 ta mushuk 1 ta sichqonni 1 daqiqada tutsa, 5 ta mushuk 5 ta sichqonni necha daqiqada tutadi?",
- v:"🐱 × 5　🐭 × 5",
- a:["1 daqiqa","5 daqiqa","10 daqiqa","25 daqiqa"],c:0,
- e:"Har bir mushuk bittadan sichqonni bir daqiqada tutadi. Barchasi bir vaqtda ishlaydi."
+ q:"Sinfda 6 ta parta bor. Har bir partada 2 tadan o‘quvchi o‘tirsa, jami nechta o‘quvchi joylashadi?",
+ a:["8","10","12","14"],c:2
 },
 {
- cat:"🏁 YAKUNIY BOSHQOTIRMA",
- q:"Poygada sen ikkinchi o‘rindagi yuguruvchini quvib o‘tding. Endi nechanchi o‘rindasan?",
- v:"🥇 🏃　🥈 🏃　🥉 🏃",
- a:["Birinchi","Ikkinchi","Uchinchi","To‘rtinchi"],c:1,
- e:"Ikkinchi o‘rindagi yuguruvchini quvib o‘tsang, uning o‘rnini egallaysan. Demak, ikkinchisan."
+ q:"Bir odam yomg‘irda ko‘chada soyabonsiz yurdi. Uning kiyimi ho‘l bo‘ldi, ammo boshidagi bir dona sochi ham ho‘l bo‘lmadi. Nima uchun?",
+ a:["U yugurdi","Uning sochi yo‘q edi","Yomg‘ir to‘xtadi","U boshini egdi"],c:1
 }
 ];
 
-let index=0,score=0,right=0,time=30,timer=null,locked=false,logs=[],name="";
+let index=0,score=0,correct=0,time=25,interval=null,locked=false;
 
-function startGame(){
- name=document.getElementById("studentName").value.trim()||"Ishtirokchi";
- index=0;score=0;right=0;logs=[];
+function begin(){
  document.getElementById("start").classList.add("hidden");
- document.getElementById("result").classList.add("hidden");
  document.getElementById("game").classList.remove("hidden");
- render();
+ index=0;score=0;correct=0;
+ showQuestion();
 }
-function render(){
- clearInterval(timer);locked=false;time=30;
+function showQuestion(){
+ locked=false;time=25;
  const q=questions[index];
- document.getElementById("counter").textContent=`SAVOL ${index+1} / 20`;
+ document.getElementById("counter").textContent=(index+1)+" / "+questions.length;
  document.getElementById("score").textContent=score;
- document.getElementById("category").textContent=q.cat;
+ document.getElementById("time").textContent=time;
+ document.getElementById("bar").style.width=(index/questions.length*100)+"%";
  document.getElementById("question").textContent=q.q;
- document.getElementById("visual").innerHTML=q.v;
- document.getElementById("progress").style.width=(index/20*100)+"%";
- document.getElementById("feedback").classList.add("hidden");
+ document.getElementById("feedback").textContent="";
  document.getElementById("next").classList.add("hidden");
- const box=document.getElementById("answers");
+ const box=document.getElementById("options");
  box.innerHTML="";
- q.a.forEach((a,i)=>{
+ q.a.forEach((answer,i)=>{
   const b=document.createElement("button");
-  b.className="answer";
-  b.innerHTML=`<span class="letter">${["A","B","C","D"][i]}</span><span>${a}</span>`;
+  b.className="option";
+  b.textContent=String.fromCharCode(65+i)+". "+answer;
   b.onclick=()=>choose(i);
   box.appendChild(b);
  });
- updateTimer();
- timer=setInterval(()=>{
-  time--;updateTimer();
-  if(time<=0)choose(-1);
+ clearInterval(interval);
+ interval=setInterval(()=>{
+  time--;
+  document.getElementById("time").textContent=time;
+  if(time<=0){
+   clearInterval(interval);
+   choose(-1);
+  }
  },1000);
-}
-function updateTimer(){
- const t=document.getElementById("timer");
- t.textContent="⏱ "+time+"s";
- t.classList.toggle("urgent",time<=5);
 }
 function choose(choice){
  if(locked)return;
- locked=true;clearInterval(timer);
- const q=questions[index],correct=choice===q.c;
- const buttons=[...document.getElementById("answers").children];
- buttons.forEach((b,i)=>{
-  b.disabled=true;
-  if(i===q.c)b.classList.add("correct");
-  if(i===choice&&!correct)b.classList.add("wrong");
- });
- let earned=0;
- if(correct){right++;earned=100+time*10;score+=earned}
- logs.push({choice,correct});
+ locked=true;
+ clearInterval(interval);
+ const q=questions[index];
+ const buttons=document.querySelectorAll(".option");
+ buttons.forEach(b=>b.disabled=true);
+ if(choice===q.c){
+  score+=10;correct++;
+  buttons[choice].classList.add("correct");
+  document.getElementById("feedback").textContent="✅ TO‘G‘RI!";
+  document.getElementById("feedback").style.color="#087a4b";
+ }else{
+  if(choice>=0)buttons[choice].classList.add("wrong");
+  document.getElementById("feedback").textContent=
+   choice===-1?"⏰ VAQT TUGADI!":"❌ NOTO‘G‘RI!";
+  document.getElementById("feedback").style.color="#bd2835";
+ }
  document.getElementById("score").textContent=score;
- const f=document.getElementById("feedback");
- f.classList.remove("hidden");
- f.innerHTML=correct
- ?`<strong>🎉 TO‘G‘RI! +${earned} BALL</strong>${q.e}`
- :`<strong>❌ ${choice===-1?"VAQT TUGADI":"NOTO‘G‘RI JAVOB"}</strong>To‘g‘ri javob: <b>${q.a[q.c]}</b><br>${q.e}`;
- const n=document.getElementById("next");
- n.textContent=index===19?"NATIJANI KO‘RISH 🏆":"KEYINGI SAVOL →";
- n.classList.remove("hidden");
+ document.getElementById("next").classList.remove("hidden");
+ document.getElementById("next").textContent=
+  index===questions.length-1?"NATIJANI KO‘RISH 🏆":"KEYINGI SAVOL →";
 }
 function nextQuestion(){
  index++;
- if(index<20)render();
- else showResult();
+ if(index>=questions.length){finish();return;}
+ showQuestion();
 }
-function showResult(){
+function finish(){
+ clearInterval(interval);
  document.getElementById("game").classList.add("hidden");
  document.getElementById("result").classList.remove("hidden");
- document.getElementById("finalscore").textContent=score;
- document.getElementById("rightcount").textContent=right;
- document.getElementById("greeting").textContent=name+", natijang tayyor!";
- let level,message,icon;
- if(right>=18){level="🧠 GENIY DARAJA";message="Ajoyib! Sen murakkab mantiqiy masalalarni juda yaxshi yechding.";icon="👑"}
- else if(right>=15){level="🥇 MASTER";message="Juda kuchli natija! Mantiqiy fikrlashing yaxshi rivojlangan.";icon="🏆"}
- else if(right>=11){level="🥈 ZUKKO";message="Yaxshi natija! Yana mashq qilsang, eng yuqori darajaga chiqasan.";icon="🧠"}
- else if(right>=7){level="🥉 IZLANUVCHI";message="Yaxshi urinish! Xatolaringni tahlil qil va yana urinib ko‘r.";icon="🔍"}
- else{level="🌱 BOSHLANG‘ICH";message="Har bir boshqotirma miyangni mashq qildiradi. Taslim bo‘lma!";icon="💪"}
- document.getElementById("level").textContent=level;
- document.getElementById("message").textContent=message;
- document.getElementById("resultIcon").textContent=icon;
- document.getElementById("review").innerHTML=
- "<h3>📋 JAVOBLAR TAHLILI</h3>"+
- questions.map((q,i)=>`
- <div>${logs[i].correct?"✅":"❌"} <b>${i+1}. ${q.q}</b><br>
- To‘g‘ri javob: <b>${q.a[q.c]}</b><br>
- <small>${q.e}</small></div>
- `).join("");
+ document.getElementById("finalScore").textContent=score+"/200";
+ document.getElementById("correctCount").textContent=
+  "To‘g‘ri javoblar: "+correct+" / "+questions.length;
+ let msg="";
+ if(score>=180)msg="🔥 SEN HAQIQIY TOPQIR EKANSAN!";
+ else if(score>=140)msg="🚀 JUDA YAXSHI! FIKRLASHING KUCHLI!";
+ else if(score>=100)msg="👏 YAXSHI NATIJA! YANADA MASHQ QIL!";
+ else msg="💪 HARAKAT QIL! KEYINGI SAFAR YANADA YAXSHI BO‘LADI!";
+ document.getElementById("message").textContent=msg;
 }
 function restart(){
  document.getElementById("result").classList.add("hidden");
- document.getElementById("start").classList.remove("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ beginReset();
+}
+function beginReset(){
+ index=0;score=0;correct=0;showQuestion();
 }
 </script>
 </body>
