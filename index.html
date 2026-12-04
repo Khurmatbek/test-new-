@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Узнай себя — психологический тест</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e30;--panel2:#17263b;--text:#f4f7fb;--muted:#9aabc1;--accent:#77e0c0;--accent2:#79a9ff;--line:#2a3a51;--warn:#ffd27a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#1b3450 0,transparent 42%),radial-gradient(ellipse at 90% 90%,#183c3b 0,transparent 35%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);display:flex;align-items:center;justify-content:center;padding:24px}
+.app{width:min(100%,760px)}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:.2px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#102033;font-size:20px}.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:7px 11px;border-radius:99px}
+.card{background:linear-gradient(145deg,rgba(22,36,56,.97),rgba(15,26,42,.97));border:1px solid rgba(145,173,205,.18);border-radius:26px;padding:clamp(22px,5vw,42px);box-shadow:0 24px 80px #0005}
+.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.08;letter-spacing:-1.4px;margin:0 0 16px}h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 14px}.lead{font-size:16px;line-height:1.7;color:#c1cede;max-width:590px;margin:0 0 24px}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0}.info div{background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:13px}.info b{display:block;font-size:17px;margin-bottom:4px}.info span{font-size:12px;color:var(--muted)}
+.btn{border:0;border-radius:13px;padding:14px 21px;font-size:15px;font-weight:750;cursor:pointer;transition:.2s}.primary{background:var(--accent);color:#10251f}.primary:hover{transform:translateY(-2px);filter:brightness(1.05)}.secondary{background:#ffffff0b;border:1px solid var(--line);color:var(--text)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.note{font-size:12px;line-height:1.6;color:var(--muted);margin-top:18px}
+.progressline{height:7px;background:#ffffff12;border-radius:10px;overflow:hidden;margin:13px 0 9px}.progressfill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:10px;transition:width .3s}.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.question{font-size:clamp(22px,4vw,29px);line-height:1.35;font-weight:750;margin:30px 0 23px}.answers{display:grid;gap:11px}.answer{width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:#ffffff08;border:1px solid var(--line);border-radius:15px;padding:15px;color:var(--text);font-size:15px;cursor:pointer;transition:.18s}.answer:hover{border-color:#79a9ff99;background:#79a9ff12}.answer.selected{border-color:var(--accent);background:#77e0c015}.letter{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#ffffff10;display:grid;place-items:center;color:var(--accent);font-weight:800}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:25px}.actions .btn{min-width:115px}
+.resulthead{display:flex;gap:16px;align-items:center;margin-bottom:22px}.scorecircle{width:76px;height:76px;flex:0 0 76px;border-radius:50%;border:5px solid var(--accent);display:grid;place-items:center;font-size:22px;font-weight:850}.subtitle{color:var(--muted);line-height:1.6;margin:0}.section{margin-top:25px}.section h3{font-size:16px;margin:0 0 13px}.metric{margin:13px 0}.metricline{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:7px}.metricline span:last-child{color:var(--muted)}.bar{height:9px;background:#ffffff12;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.advice{padding:15px;border:1px solid var(--line);border-radius:15px;background:#ffffff08;margin:10px 0}.advice b{display:block;margin-bottom:6px;color:var(--accent)}.advice p{margin:0;color:#c1cede;font-size:14px;line-height:1.6}.strength{color:#c1cede;line-height:1.65;margin:0}.foot{text-align:center;color:#71839b;font-size:11px;margin:18px 0 0}
+@media(max-width:520px){body{padding:13px}.top{margin-bottom:13px}.tag{display:none}.info{gap:7px}.info div{padding:10px}.info b{font-size:15px}.info span{font-size:10px}.card{border-radius:20px}.actions .btn{min-width:0;flex:1}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top"><div class="brand"><div class="logo">✦</div><span>УЗНАЙ СЕБЯ</span></div><div class="tag">Тест для учеников 6 класса</div></div>
+  <section class="card" id="start">
+    <div class="eyebrow">10 вопросов · 3–5 минут</div>
+    <h1>Как ты учишься и раскрываешь свои способности?</h1>
+    <p class="lead">Ответь на вопросы о школьных уроках, общении с учителями и своей учебе. В конце ты увидишь свои сильные стороны и получишь несколько полезных советов.</p>
+    <div class="info">
+      <div><b>10</b><span>простых вопросов</span></div>
+      <div><b>Честно</b><span>нет правильных ответов</span></div>
+      <div><b>Лично</b><span>результат для тебя</span></div>
+    </div>
+    <button class="btn primary" id="startBtn">Начать тест <span aria-hidden="true">→</span></button>
+    <p class="note">Важно: это не экзамен и не медицинская диагностика. Здесь нет плохих или хороших результатов. Отвечай так, как бывает у тебя чаще всего. Твои ответы не оцениваются как школьные отметки.</p>
+  </section>
+
+  <section class="card" id="quiz" hidden>
+    <div class="qmeta"><span id="qCount">Вопрос 1 из 10</span><span id="qPercent">10%</span></div>
+    <div class="progressline"><div class="progressfill" id="progress"></div></div>
+    <div class="question" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <div class="actions"><button class="btn secondary" id="backBtn">← Назад</button><button class="btn primary" id="nextBtn" disabled>Далее →</button></div>
+  </section>
+
+  <section class="card" id="result" hidden>
+    <div class="eyebrow">Твой результат</div>
+    <div class="resulthead"><div class="scorecircle" id="totalScore">0%</div><div><h2 id="resultTitle">Твой учебный профиль</h2><p class="subtitle" id="resultIntro"></p></div></div>
+    <div class="section"><h3>Твои сильные стороны и навыки</h3><div id="metrics"></div></div>
+    <div class="section"><h3>Персональные рекомендации</h3><div id="adviceList"></div></div>
+    <div class="section"><h3>Помни</h3><p class="strength" id="closing"></p></div>
+    <div class="actions"><button class="btn secondary" id="reviewBtn">Посмотреть ответы</button><button class="btn primary" id="restartBtn">Пройти заново ↻</button></div>
+    <p class="note">Результат помогает задуматься о привычках в учебе. Он не определяет твои способности и не заменяет разговор с учителем, школьным психологом или родителями.</p>
+  </section>
+  <p class="foot">Твой рост начинается с понимания себя.</p>
+</main>
+<script>
+const questions = [
+ {t:"Когда учитель объясняет новую тему, я…",c:"focus",a:["Внимательно слушаю и стараюсь понять","Слушаю, но иногда отвлекаюсь","Часто теряю нить объяснения","Мне трудно сосредоточиться почти весь урок"]},
+ {t:"Если я не понял(а) задание, то обычно…",c:"confidence",a:["Спрашиваю учителя или одноклассника","Сначала пробую разобраться сам(а), потом спрашиваю","Чаще молчу, потому что стесняюсь","Оставляю задание, даже если не понял(а)"]},
+ {t:"Когда на уроке задают интересный вопрос, я…",c:"participation",a:["С удовольствием предлагаю свой ответ","Отвечаю, если почти уверен(а)","Знаю ответ, но не всегда решаюсь поднять руку","Предпочитаю, чтобы отвечали другие"]},
+ {t:"Если у меня не получается задача или упражнение, я…",c:"motivation",a:["Пробую разные способы, пока не получится","Делаю ещё несколько попыток","Быстро начинаю сомневаться в себе","Часто прекращаю попытки"]},
+ {t:"Как я обычно выполняю домашнее задание?",c:"motivation",a:["Планирую время и стараюсь сделать вовремя","Делаю, но иногда откладываю","Часто вспоминаю о нём в последний момент","Мне сложно регулярно выполнять задания"]},
+ {t:"Во время групповой работы я…",c:"participation",a:["Предлагаю идеи и помогаю команде","Выполняю свою часть работы","Чаще жду, пока распределят задания","Мне трудно работать вместе с другими"]},
+ {t:"Когда учитель делает мне замечание или исправляет ошибку, я…",c:"confidence",a:["Спокойно принимаю и стараюсь исправиться","Сначала расстраиваюсь, но потом учитываю совет","Долго переживаю из-за замечания","Мне хочется отказаться от задания"]},
+ {t:"Что я делаю, если одноклассник не понимает тему?",c:"participation",a:["Объясняю ему, если могу","Помогаю, когда он сам просит","Не всегда знаю, как помочь","Обычно не вмешиваюсь"]},
+ {t:"После урока я могу объяснить, чему сегодня научился(ась)…",c:"focus",a:["Да, могу рассказать своими словами","Помню основную мысль","Помню отдельные моменты","Часто не могу вспомнить тему"]},
+ {t:"Когда думаю о новых школьных темах и проектах, я…",c:"motivation",a:["Мне интересно узнавать и пробовать новое","Интерес зависит от темы","Чаще занимаюсь только потому, что нужно","Новые задания обычно меня не вдохновляют"]}
+];
+const dimensions = {
+ motivation:{name:"Учебная мотивация",desc:"Интерес к новым темам, настойчивость и привычка выполнять задания.",tips:["Выбери одну небольшую учебную цель на неделю и отмечай каждый шаг к ней.","Разделяй большую задачу на короткие этапы по 15–20 минут.","Попробуй связать школьную тему с тем, что тебе действительно интересно."]},
+ focus:{name:"Внимание и понимание",desc:"Умение слушать объяснение, удерживать внимание и запоминать материал.",tips:["Во время объяснения записывай 2–3 ключевые мысли.","После урока попробуй за минуту пересказать тему своими словами.","Если отвлёкся, спокойно верни внимание к одному конкретному действию: слушать, читать или записывать."]},
+ confidence:{name:"Уверенность в себе",desc:"Готовность задавать вопросы, принимать обратную связь и учиться на ошибках.",tips:["Начни с одного вопроса учителю за урок — даже небольшого.","Помни: ошибка показывает, что именно можно улучшить.","Записывай свои маленькие успехи, чтобы видеть собственный прогресс."]},
+ participation:{name:"Общение и работа в команде",desc:"Участие в обсуждениях, уважительное общение и сотрудничество.",tips:["Попробуй хотя бы один раз высказать свою идею на уроке.","В групповой работе предложи распределить роли и помогай команде.","Слушай мнение других и задавай уточняющие вопросы."]}
+};
+const state = {answers:Array(questions.length).fill(null), index:0};
+const $ = id => document.getElementById(id);
+function show(id){["start","quiz","result"].forEach(x=>$(x).hidden=x!==id)}
+function renderQuestion(){
+ const i=state.index,q=questions[i];$("qCount").textContent=`Вопрос ${i+1} из ${questions.length}`;$("qPercent").textContent=`${Math.round((i+1)/questions.length*100)}%`;$("progress").style.width=`${(i+1)/questions.length*100}%`;$("question").textContent=q.t;
+ $("answers").innerHTML="";
+ ["Почти всегда","Часто","Иногда","Почти никогда"].forEach((label,j)=>{
+  const b=document.createElement("button");b.className="answer"+(state.answers[i]===j?" selected":"");b.type="button";
+  const letter=document.createElement("span");letter.className="letter";letter.textContent=["А","Б","В","Г"][j];
+  const txt=document.createElement("span");txt.textContent=label;b.append(letter,txt);b.addEventListener("click",()=>{state.answers[i]=j;renderQuestion()});$("answers").append(b);
+ });
+ $("backBtn").disabled=i===0;$("nextBtn").disabled=state.answers[i]===null;$("nextBtn").textContent=i===questions.length-1?"Узнать результат ✓":"Далее →";
+}
+function calculate(){
+ const sums={motivation:0,focus:0,confidence:0,participation:0},counts={motivation:0,focus:0,confidence:0,participation:0};
+ questions.forEach((q,i)=>{sums[q.c]+=4-state.answers[i];counts[q.c]++});
+ return Object.fromEntries(Object.keys(sums).map(k=>[k,Math.round(sums[k]/(counts[k]*3)*100)]));
+}
+function showResult(){
+ const scores=calculate(),avg=Math.round(Object.values(scores).reduce((a,b)=>a+b,0)/4);
+ $("totalScore").textContent=avg+"%";
+ let title,intro;
+ if(avg>=80){title="У тебя активная учебная позиция!";intro="Ты часто проявляешь интерес, стараешься и взаимодействуешь с окружающими. Продолжай развивать свои сильные стороны."}
+ else if(avg>=60){title="У тебя хорошая основа для роста!";intro="У тебя уже есть полезные учебные привычки. Некоторые навыки можно укрепить небольшими ежедневными шагами."}
+ else if(avg>=40){title="Ты находишь свой способ учиться";intro="В учебе бывают разные дни. Определи, что даётся легче, и постепенно развивай то, что пока вызывает трудности."}
+ else{title="Начни с маленьких шагов";intro="Не нужно менять всё сразу. Один небольшой шаг на каждом уроке уже поможет постепенно почувствовать больше уверенности."}
+ $("resultTitle").textContent=title;$("resultIntro").textContent=intro;
+ const metrics=$("metrics");metrics.innerHTML="";
+ Object.entries(dimensions).forEach(([key,d])=>{
+  const wrap=document.createElement("div");wrap.className="metric";
+  const line=document.createElement("div");line.className="metricline";
+  const name=document.createElement("b");name.textContent=d.name;const val=document.createElement("span");val.textContent=scores[key]+"%";line.append(name,val);
+  const bar=document.createElement("div");bar.className="bar";const fill=document.createElement("i");fill.style.width=scores[key]+"%";bar.append(fill);
+  const desc=document.createElement("div");desc.className="note";desc.style.marginTop="6px";desc.textContent=d.desc;wrap.append(line,bar,desc);metrics.append(wrap);
+ });
+ const sorted=Object.keys(scores).sort((a,b)=>scores[a]-scores[b]);const advice=$("adviceList");advice.innerHTML="";
+ // Give two actionable tips for the areas with the most room to grow.
+ sorted.slice(0,2).forEach(key=>{
+  const d=dimensions[key],tip=d.tips[scores[key]>=70?0:scores[key]>=45?1:2];
+  const box=document.createElement("div");box.className="advice";const b=document.createElement("b");b.textContent=d.name;const p=document.createElement("p");p.textContent=tip;box.append(b,p);advice.append(box);
+ });
+ const strongest=Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0];
+ $("closing").textContent=`Твоя сильная сторона сейчас — «${dimensions[strongest].name.toLowerCase()}». Опирайся на неё, когда развиваешь другие навыки. Твои результаты могут меняться: способности растут с практикой, поддержкой и временем.`;
+ show("result");
+}
+$("startBtn").onclick=()=>{state.index=0;show("quiz");renderQuestion()};
+$("nextBtn").onclick=()=>{if(state.answers[state.index]===null)return;if(state.index<questions.length-1){state.index++;renderQuestion()}else showResult()};
+$("backBtn").onclick=()=>{if(state.index>0){state.index--;renderQuestion()}};
+$("restartBtn").onclick=()=>{state.answers.fill(null);state.index=0;show("start")};
+$("reviewBtn").onclick=()=>{state.index=0;show("quiz");renderQuestion()};
+</script>
+</body>
+</html>
