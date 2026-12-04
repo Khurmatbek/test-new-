@@ -1,132 +1,549 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>Узнай себя — психологический тест</title>
-<style>
-:root{--bg:#0b1220;--panel:#121e30;--panel2:#17263b;--text:#f4f7fb;--muted:#9aabc1;--accent:#77e0c0;--accent2:#79a9ff;--line:#2a3a51;--warn:#ffd27a}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#1b3450 0,transparent 42%),radial-gradient(ellipse at 90% 90%,#183c3b 0,transparent 35%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);display:flex;align-items:center;justify-content:center;padding:24px}
-.app{width:min(100%,760px)}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:.2px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#102033;font-size:20px}.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:7px 11px;border-radius:99px}
-.card{background:linear-gradient(145deg,rgba(22,36,56,.97),rgba(15,26,42,.97));border:1px solid rgba(145,173,205,.18);border-radius:26px;padding:clamp(22px,5vw,42px);box-shadow:0 24px 80px #0005}
-.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}
-h1{font-size:clamp(30px,6vw,48px);line-height:1.08;letter-spacing:-1.4px;margin:0 0 16px}h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 14px}.lead{font-size:16px;line-height:1.7;color:#c1cede;max-width:590px;margin:0 0 24px}
-.info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0}.info div{background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:13px}.info b{display:block;font-size:17px;margin-bottom:4px}.info span{font-size:12px;color:var(--muted)}
-.btn{border:0;border-radius:13px;padding:14px 21px;font-size:15px;font-weight:750;cursor:pointer;transition:.2s}.primary{background:var(--accent);color:#10251f}.primary:hover{transform:translateY(-2px);filter:brightness(1.05)}.secondary{background:#ffffff0b;border:1px solid var(--line);color:var(--text)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
-.note{font-size:12px;line-height:1.6;color:var(--muted);margin-top:18px}
-.progressline{height:7px;background:#ffffff12;border-radius:10px;overflow:hidden;margin:13px 0 9px}.progressfill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:10px;transition:width .3s}.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
-.question{font-size:clamp(22px,4vw,29px);line-height:1.35;font-weight:750;margin:30px 0 23px}.answers{display:grid;gap:11px}.answer{width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:#ffffff08;border:1px solid var(--line);border-radius:15px;padding:15px;color:var(--text);font-size:15px;cursor:pointer;transition:.18s}.answer:hover{border-color:#79a9ff99;background:#79a9ff12}.answer.selected{border-color:var(--accent);background:#77e0c015}.letter{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#ffffff10;display:grid;place-items:center;color:var(--accent);font-weight:800}
-.actions{display:flex;justify-content:space-between;gap:12px;margin-top:25px}.actions .btn{min-width:115px}
-.resulthead{display:flex;gap:16px;align-items:center;margin-bottom:22px}.scorecircle{width:76px;height:76px;flex:0 0 76px;border-radius:50%;border:5px solid var(--accent);display:grid;place-items:center;font-size:22px;font-weight:850}.subtitle{color:var(--muted);line-height:1.6;margin:0}.section{margin-top:25px}.section h3{font-size:16px;margin:0 0 13px}.metric{margin:13px 0}.metricline{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:7px}.metricline span:last-child{color:var(--muted)}.bar{height:9px;background:#ffffff12;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.advice{padding:15px;border:1px solid var(--line);border-radius:15px;background:#ffffff08;margin:10px 0}.advice b{display:block;margin-bottom:6px;color:var(--accent)}.advice p{margin:0;color:#c1cede;font-size:14px;line-height:1.6}.strength{color:#c1cede;line-height:1.65;margin:0}.foot{text-align:center;color:#71839b;font-size:11px;margin:18px 0 0}
-@media(max-width:520px){body{padding:13px}.top{margin-bottom:13px}.tag{display:none}.info{gap:7px}.info div{padding:10px}.info b{font-size:15px}.info span{font-size:10px}.card{border-radius:20px}.actions .btn{min-width:0;flex:1}}
-</style>
-</head>
-<body>
-<main class="app">
-  <div class="top"><div class="brand"><div class="logo">✦</div><span>УЗНАЙ СЕБЯ</span></div><div class="tag">Тест для учеников 6 класса</div></div>
-  <section class="card" id="start">
-    <div class="eyebrow">10 вопросов · 3–5 минут</div>
-    <h1>Как ты учишься и раскрываешь свои способности?</h1>
-    <p class="lead">Ответь на вопросы о школьных уроках, общении с учителями и своей учебе. В конце ты увидишь свои сильные стороны и получишь несколько полезных советов.</p>
-    <div class="info">
-      <div><b>10</b><span>простых вопросов</span></div>
-      <div><b>Честно</b><span>нет правильных ответов</span></div>
-      <div><b>Лично</b><span>результат для тебя</span></div>
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT Quiz Arena - 5-sinf</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+        color: white;
+        background: linear-gradient(135deg, #17133b, #35216b, #153e70);
+      }
+      .app {
+        max-width: 900px;
+        margin: auto;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+      .logo {
+        font-size: 23px;
+        font-weight: 900;
+      }
+      .logo span {
+        color: #ffcf4a;
+      }
+      .badge {
+        background: #ffffff20;
+        padding: 10px 15px;
+        border-radius: 30px;
+      }
+      .screen {
+        background: #ffffff12;
+        border: 1px solid #ffffff30;
+        border-radius: 25px;
+        padding: 30px;
+        box-shadow: 0 15px 50px #0004;
+      }
+      .center {
+        text-align: center;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .hero {
+        font-size: 75px;
+        margin: 20px;
+      }
+      h1 {
+        font-size: clamp(30px, 6vw, 48px);
+        margin: 15px 0;
+      }
+      p {
+        color: #ddd;
+        line-height: 1.6;
+      }
+      button {
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        border: 0;
+      }
+      .primary {
+        background: #ffcf4a;
+        color: #21183f;
+        padding: 16px 28px;
+        border-radius: 14px;
+        box-shadow: 0 5px 0 #bd8d20;
+      }
+      .primary:active {
+        transform: translateY(3px);
+        box-shadow: none;
+      }
+      .rules {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 25px 0;
+      }
+      .rule {
+        background: #ffffff17;
+        padding: 12px;
+        border-radius: 12px;
+      }
+      .progress {
+        height: 9px;
+        background: #ffffff25;
+        border-radius: 20px;
+        overflow: hidden;
+        margin: 15px 0 25px;
+      }
+      .progress div {
+        height: 100%;
+        background: #ffcf4a;
+        width: 0;
+        transition: 0.3s;
+      }
+      .topline {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .timer {
+        background: #ffffff20;
+        padding: 10px 15px;
+        border-radius: 12px;
+        font-weight: bold;
+      }
+      .urgent {
+        background: #ff376b !important;
+      }
+      .question {
+        font-size: clamp(22px, 4vw, 32px);
+        line-height: 1.3;
+      }
+      .picture {
+        height: 200px;
+        background: #ffffff12;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 100px;
+        margin: 20px 0;
+      }
+      .answers {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .answer {
+        min-height: 75px;
+        padding: 15px;
+        border-radius: 15px;
+        color: white;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 5px 0 #0003;
+      }
+      .answer:nth-child(1) {
+        background: #e84c78;
+      }
+      .answer:nth-child(2) {
+        background: #368fe8;
+      }
+      .answer:nth-child(3) {
+        background: #20a77e;
+      }
+      .answer:nth-child(4) {
+        background: #865ee6;
+      }
+      .answer:disabled {
+        opacity: 1;
+        cursor: default;
+      }
+      .answer.correct {
+        outline: 4px solid #a4ffcf;
+      }
+      .answer.wrong {
+        outline: 4px solid #ffb1c6;
+      }
+      .letter {
+        background: #ffffff30;
+        padding: 9px 12px;
+        border-radius: 8px;
+      }
+      .feedback {
+        background: #ffffff17;
+        padding: 17px;
+        border-radius: 14px;
+        margin-top: 20px;
+        line-height: 1.6;
+      }
+      .feedback strong {
+        display: block;
+        font-size: 19px;
+        margin-bottom: 7px;
+      }
+      .nextrow {
+        text-align: right;
+        margin-top: 20px;
+      }
+      .result-score {
+        font-size: 75px;
+        color: #ffcf4a;
+        font-weight: 900;
+      }
+      .review {
+        display: grid;
+        gap: 10px;
+        text-align: left;
+        margin-top: 25px;
+      }
+      .review div {
+        background: #ffffff15;
+        padding: 14px;
+        border-radius: 12px;
+        line-height: 1.5;
+      }
+      @media (max-width: 600px) {
+        body {
+          padding: 10px;
+        }
+        .screen {
+          padding: 18px;
+        }
+        .answers {
+          grid-template-columns: 1fr;
+        }
+        .picture {
+          height: 160px;
+          font-size: 75px;
+        }
+        header {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div class="logo">⚡ IT <span>QUIZ ARENA</span></div>
+        <div class="badge">5-sinf | IT Challenge</div>
+      </header>
+
+      <!-- START -->
+      <section id="start" class="screen center">
+        <div class="hero">🧠</div>
+        <div class="badge">BILIMINGNI SINAB KO‘R!</div>
+        <h1>IT Quiz Challenge</h1>
+        <p>
+          Kompyuter, internet, algoritm va dasturlash bo‘yicha 10 ta qiziqarli
+          savolga javob ber!
+        </p>
+        <div class="rules">
+          <div class="rule">🖼️ Rasmli savollar</div>
+          <div class="rule">⏱️ 20 soniya</div>
+          <div class="rule">🏆 Tezlik bonusi</div>
+          <div class="rule">📚 Izohli javoblar</div>
+        </div>
+        <button class="primary" onclick="startQuiz()">
+          O‘YINNI BOSHLASH →
+        </button>
+      </section>
+
+      <!-- QUIZ -->
+      <section id="game" class="screen hidden">
+        <div class="topline">
+          <b id="qnum">SAVOL 1 / 10</b>
+          <div>
+            <span class="badge">⭐ Ball: <b id="score">0</b></span>
+            <span class="timer" id="timer">⏱ 20s</span>
+          </div>
+        </div>
+
+        <div class="progress"><div id="progress"></div></div>
+
+        <h2 class="question" id="question"></h2>
+        <div class="picture" id="picture"></div>
+        <div class="answers" id="answers"></div>
+
+        <div id="feedback" class="feedback hidden"></div>
+        <div class="nextrow">
+          <button id="next" class="primary hidden" onclick="nextQuestion()">
+            Keyingi savol →
+          </button>
+        </div>
+      </section>
+
+      <!-- RESULT -->
+      <section id="result" class="screen center hidden">
+        <div class="hero">🏆</div>
+        <h1>Quiz yakunlandi!</h1>
+        <div class="result-score" id="finalscore">0</div>
+        <p id="message"></p>
+        <h3>To‘g‘ri javoblar: <span id="rightcount"></span>/10</h3>
+        <div class="review" id="review"></div>
+        <br />
+        <button class="primary" onclick="restart()">QAYTA O‘YNASH ↻</button>
+      </section>
     </div>
-    <button class="btn primary" id="startBtn">Начать тест <span aria-hidden="true">→</span></button>
-    <p class="note">Важно: это не экзамен и не медицинская диагностика. Здесь нет плохих или хороших результатов. Отвечай так, как бывает у тебя чаще всего. Твои ответы не оцениваются как школьные отметки.</p>
-  </section>
 
-  <section class="card" id="quiz" hidden>
-    <div class="qmeta"><span id="qCount">Вопрос 1 из 10</span><span id="qPercent">10%</span></div>
-    <div class="progressline"><div class="progressfill" id="progress"></div></div>
-    <div class="question" id="question"></div>
-    <div class="answers" id="answers"></div>
-    <div class="actions"><button class="btn secondary" id="backBtn">← Назад</button><button class="btn primary" id="nextBtn" disabled>Далее →</button></div>
-  </section>
+    <script>
+      const questions = [
+        {
+          q: "Kompyuterning miyasi deb qaysi qurilmaga aytiladi?",
+          picture: "🧠",
+          a: ["Monitor", "Protsessor (CPU)", "Klaviatura", "Sichqoncha"],
+          c: 1,
+          e: "Protsessor buyruqlarni bajaradi va kompyuter ishini boshqaradi.",
+        },
+        {
+          q: "Qaysi qurilma tasvirni ekranda ko‘rsatadi?",
+          picture: "🖥️",
+          a: ["Printer", "Sichqoncha", "Monitor", "Klaviatura"],
+          c: 2,
+          e: "Monitor — ma’lumot va tasvirlarni ekranda ko‘rsatadigan qurilma.",
+        },
+        {
+          q: "Internetda qaysi parol kuchliroq?",
+          picture: "🔐",
+          a: ["123456", "ismim", "Qwerty", "T9#kL2!p"],
+          c: 3,
+          e: "Kuchli parolda harflar, raqamlar va maxsus belgilar aralash bo‘ladi.",
+        },
+        {
+          q: "Algoritm nima?",
+          picture: "🔄",
+          a: [
+            "Kompyuter o‘yini",
+            "Muammoni yechish uchun ketma-ket ko‘rsatmalar",
+            "Monitor turi",
+            "Internet manzili",
+          ],
+          c: 1,
+          e: "Algoritm — maqsadga erishish uchun bajariladigan tartibli qadamlar ketma-ketligi.",
+        },
+        {
+          q: "HTML nima uchun ishlatiladi?",
+          picture: "💻",
+          a: [
+            "Veb-sahifa tuzilishini yaratish",
+            "Rasm chizish",
+            "Kompyuterni yoqish",
+            "Virusni o‘chirish",
+          ],
+          c: 0,
+          e: "HTML veb-sahifaning tuzilishini yaratadi: sarlavha, matn, rasm va havolalar.",
+        },
+        {
+          q: "Fayllarni saqlash uchun qaysi qurilma ishlatiladi?",
+          picture: "💾",
+          a: ["Protsessor", "SSD yoki HDD", "Monitor", "Mikrofon"],
+          c: 1,
+          e: "SSD va HDD fayllar, dasturlar va boshqa ma’lumotlarni saqlaydi.",
+        },
+        {
+          q: "Elektron xat yuborish uchun nima kerak?",
+          picture: "📧",
+          a: ["Printer", "Elektron pochta manzili", "Kalkulyator", "Fleshka"],
+          c: 1,
+          e: "Elektron pochta orqali internet yordamida xabar va fayllar yuboriladi.",
+        },
+        {
+          q: "Sichqoncha bilan obyektni tanlash uchun nima qilinadi?",
+          picture: "🖱️",
+          a: [
+            "O‘ng tugma bosiladi",
+            "Chap tugma bilan bir marta bosiladi",
+            "Monitor o‘chiriladi",
+            "Klaviatura uziladi",
+          ],
+          c: 1,
+          e: "Ko‘p dasturlarda obyektni tanlash uchun chap tugma bir marta bosiladi.",
+        },
+        {
+          q: "Qaysi biri internet brauzeri?",
+          picture: "🌐",
+          a: ["Google Chrome", "Paint", "Calculator", "Notepad"],
+          c: 0,
+          e: "Google Chrome — internetdagi veb-saytlarni ochish uchun ishlatiladigan brauzer.",
+        },
+        {
+          q: "Dasturlashda buyruqlarni takrorlash uchun nima ishlatiladi?",
+          picture: "🔁",
+          a: ["Sikl (loop)", "Monitor", "Papka", "Parol"],
+          c: 0,
+          e: "Sikl bir yoki bir nechta buyruqni takroran bajarish imkonini beradi.",
+        },
+      ];
 
-  <section class="card" id="result" hidden>
-    <div class="eyebrow">Твой результат</div>
-    <div class="resulthead"><div class="scorecircle" id="totalScore">0%</div><div><h2 id="resultTitle">Твой учебный профиль</h2><p class="subtitle" id="resultIntro"></p></div></div>
-    <div class="section"><h3>Твои сильные стороны и навыки</h3><div id="metrics"></div></div>
-    <div class="section"><h3>Персональные рекомендации</h3><div id="adviceList"></div></div>
-    <div class="section"><h3>Помни</h3><p class="strength" id="closing"></p></div>
-    <div class="actions"><button class="btn secondary" id="reviewBtn">Посмотреть ответы</button><button class="btn primary" id="restartBtn">Пройти заново ↻</button></div>
-    <p class="note">Результат помогает задуматься о привычках в учебе. Он не определяет твои способности и не заменяет разговор с учителем, школьным психологом или родителями.</p>
-  </section>
-  <p class="foot">Твой рост начинается с понимания себя.</p>
-</main>
-<script>
-const questions = [
- {t:"Когда учитель объясняет новую тему, я…",c:"focus",a:["Внимательно слушаю и стараюсь понять","Слушаю, но иногда отвлекаюсь","Часто теряю нить объяснения","Мне трудно сосредоточиться почти весь урок"]},
- {t:"Если я не понял(а) задание, то обычно…",c:"confidence",a:["Спрашиваю учителя или одноклассника","Сначала пробую разобраться сам(а), потом спрашиваю","Чаще молчу, потому что стесняюсь","Оставляю задание, даже если не понял(а)"]},
- {t:"Когда на уроке задают интересный вопрос, я…",c:"participation",a:["С удовольствием предлагаю свой ответ","Отвечаю, если почти уверен(а)","Знаю ответ, но не всегда решаюсь поднять руку","Предпочитаю, чтобы отвечали другие"]},
- {t:"Если у меня не получается задача или упражнение, я…",c:"motivation",a:["Пробую разные способы, пока не получится","Делаю ещё несколько попыток","Быстро начинаю сомневаться в себе","Часто прекращаю попытки"]},
- {t:"Как я обычно выполняю домашнее задание?",c:"motivation",a:["Планирую время и стараюсь сделать вовремя","Делаю, но иногда откладываю","Часто вспоминаю о нём в последний момент","Мне сложно регулярно выполнять задания"]},
- {t:"Во время групповой работы я…",c:"participation",a:["Предлагаю идеи и помогаю команде","Выполняю свою часть работы","Чаще жду, пока распределят задания","Мне трудно работать вместе с другими"]},
- {t:"Когда учитель делает мне замечание или исправляет ошибку, я…",c:"confidence",a:["Спокойно принимаю и стараюсь исправиться","Сначала расстраиваюсь, но потом учитываю совет","Долго переживаю из-за замечания","Мне хочется отказаться от задания"]},
- {t:"Что я делаю, если одноклассник не понимает тему?",c:"participation",a:["Объясняю ему, если могу","Помогаю, когда он сам просит","Не всегда знаю, как помочь","Обычно не вмешиваюсь"]},
- {t:"После урока я могу объяснить, чему сегодня научился(ась)…",c:"focus",a:["Да, могу рассказать своими словами","Помню основную мысль","Помню отдельные моменты","Часто не могу вспомнить тему"]},
- {t:"Когда думаю о новых школьных темах и проектах, я…",c:"motivation",a:["Мне интересно узнавать и пробовать новое","Интерес зависит от темы","Чаще занимаюсь только потому, что нужно","Новые задания обычно меня не вдохновляют"]}
-];
-const dimensions = {
- motivation:{name:"Учебная мотивация",desc:"Интерес к новым темам, настойчивость и привычка выполнять задания.",tips:["Выбери одну небольшую учебную цель на неделю и отмечай каждый шаг к ней.","Разделяй большую задачу на короткие этапы по 15–20 минут.","Попробуй связать школьную тему с тем, что тебе действительно интересно."]},
- focus:{name:"Внимание и понимание",desc:"Умение слушать объяснение, удерживать внимание и запоминать материал.",tips:["Во время объяснения записывай 2–3 ключевые мысли.","После урока попробуй за минуту пересказать тему своими словами.","Если отвлёкся, спокойно верни внимание к одному конкретному действию: слушать, читать или записывать."]},
- confidence:{name:"Уверенность в себе",desc:"Готовность задавать вопросы, принимать обратную связь и учиться на ошибках.",tips:["Начни с одного вопроса учителю за урок — даже небольшого.","Помни: ошибка показывает, что именно можно улучшить.","Записывай свои маленькие успехи, чтобы видеть собственный прогресс."]},
- participation:{name:"Общение и работа в команде",desc:"Участие в обсуждениях, уважительное общение и сотрудничество.",tips:["Попробуй хотя бы один раз высказать свою идею на уроке.","В групповой работе предложи распределить роли и помогай команде.","Слушай мнение других и задавай уточняющие вопросы."]}
-};
-const state = {answers:Array(questions.length).fill(null), index:0};
-const $ = id => document.getElementById(id);
-function show(id){["start","quiz","result"].forEach(x=>$(x).hidden=x!==id)}
-function renderQuestion(){
- const i=state.index,q=questions[i];$("qCount").textContent=`Вопрос ${i+1} из ${questions.length}`;$("qPercent").textContent=`${Math.round((i+1)/questions.length*100)}%`;$("progress").style.width=`${(i+1)/questions.length*100}%`;$("question").textContent=q.t;
- $("answers").innerHTML="";
- ["Почти всегда","Часто","Иногда","Почти никогда"].forEach((label,j)=>{
-  const b=document.createElement("button");b.className="answer"+(state.answers[i]===j?" selected":"");b.type="button";
-  const letter=document.createElement("span");letter.className="letter";letter.textContent=["А","Б","В","Г"][j];
-  const txt=document.createElement("span");txt.textContent=label;b.append(letter,txt);b.addEventListener("click",()=>{state.answers[i]=j;renderQuestion()});$("answers").append(b);
- });
- $("backBtn").disabled=i===0;$("nextBtn").disabled=state.answers[i]===null;$("nextBtn").textContent=i===questions.length-1?"Узнать результат ✓":"Далее →";
-}
-function calculate(){
- const sums={motivation:0,focus:0,confidence:0,participation:0},counts={motivation:0,focus:0,confidence:0,participation:0};
- questions.forEach((q,i)=>{sums[q.c]+=4-state.answers[i];counts[q.c]++});
- return Object.fromEntries(Object.keys(sums).map(k=>[k,Math.round(sums[k]/(counts[k]*3)*100)]));
-}
-function showResult(){
- const scores=calculate(),avg=Math.round(Object.values(scores).reduce((a,b)=>a+b,0)/4);
- $("totalScore").textContent=avg+"%";
- let title,intro;
- if(avg>=80){title="У тебя активная учебная позиция!";intro="Ты часто проявляешь интерес, стараешься и взаимодействуешь с окружающими. Продолжай развивать свои сильные стороны."}
- else if(avg>=60){title="У тебя хорошая основа для роста!";intro="У тебя уже есть полезные учебные привычки. Некоторые навыки можно укрепить небольшими ежедневными шагами."}
- else if(avg>=40){title="Ты находишь свой способ учиться";intro="В учебе бывают разные дни. Определи, что даётся легче, и постепенно развивай то, что пока вызывает трудности."}
- else{title="Начни с маленьких шагов";intro="Не нужно менять всё сразу. Один небольшой шаг на каждом уроке уже поможет постепенно почувствовать больше уверенности."}
- $("resultTitle").textContent=title;$("resultIntro").textContent=intro;
- const metrics=$("metrics");metrics.innerHTML="";
- Object.entries(dimensions).forEach(([key,d])=>{
-  const wrap=document.createElement("div");wrap.className="metric";
-  const line=document.createElement("div");line.className="metricline";
-  const name=document.createElement("b");name.textContent=d.name;const val=document.createElement("span");val.textContent=scores[key]+"%";line.append(name,val);
-  const bar=document.createElement("div");bar.className="bar";const fill=document.createElement("i");fill.style.width=scores[key]+"%";bar.append(fill);
-  const desc=document.createElement("div");desc.className="note";desc.style.marginTop="6px";desc.textContent=d.desc;wrap.append(line,bar,desc);metrics.append(wrap);
- });
- const sorted=Object.keys(scores).sort((a,b)=>scores[a]-scores[b]);const advice=$("adviceList");advice.innerHTML="";
- // Give two actionable tips for the areas with the most room to grow.
- sorted.slice(0,2).forEach(key=>{
-  const d=dimensions[key],tip=d.tips[scores[key]>=70?0:scores[key]>=45?1:2];
-  const box=document.createElement("div");box.className="advice";const b=document.createElement("b");b.textContent=d.name;const p=document.createElement("p");p.textContent=tip;box.append(b,p);advice.append(box);
- });
- const strongest=Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0];
- $("closing").textContent=`Твоя сильная сторона сейчас — «${dimensions[strongest].name.toLowerCase()}». Опирайся на неё, когда развиваешь другие навыки. Твои результаты могут меняться: способности растут с практикой, поддержкой и временем.`;
- show("result");
-}
-$("startBtn").onclick=()=>{state.index=0;show("quiz");renderQuestion()};
-$("nextBtn").onclick=()=>{if(state.answers[state.index]===null)return;if(state.index<questions.length-1){state.index++;renderQuestion()}else showResult()};
-$("backBtn").onclick=()=>{if(state.index>0){state.index--;renderQuestion()}};
-$("restartBtn").onclick=()=>{state.answers.fill(null);state.index=0;show("start")};
-$("reviewBtn").onclick=()=>{state.index=0;show("quiz");renderQuestion()};
-</script>
-</body>
+      let index = 0;
+      let score = 0;
+      let right = 0;
+      let remaining = 20;
+      let timer = null;
+      let locked = false;
+      let logs = [];
+
+      function startQuiz() {
+        index = 0;
+        score = 0;
+        right = 0;
+        logs = [];
+        document.getElementById("start").classList.add("hidden");
+        document.getElementById("result").classList.add("hidden");
+        document.getElementById("game").classList.remove("hidden");
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        clearInterval(timer);
+        locked = false;
+        remaining = 20;
+
+        const q = questions[index];
+
+        document.getElementById("qnum").textContent =
+          `SAVOL ${index + 1} / ${questions.length}`;
+
+        document.getElementById("score").textContent = score;
+        document.getElementById("question").textContent = q.q;
+        document.getElementById("picture").textContent = q.picture;
+        document.getElementById("progress").style.width =
+          (index / questions.length) * 100 + "%";
+
+        document.getElementById("feedback").classList.add("hidden");
+        document.getElementById("next").classList.add("hidden");
+
+        const answers = document.getElementById("answers");
+        answers.innerHTML = "";
+
+        q.a.forEach((answer, i) => {
+          const btn = document.createElement("button");
+          btn.className = "answer";
+          btn.innerHTML = `<span class="letter">${["A", "B", "C", "D"][i]}</span>
+    <span>${answer}</span>`;
+          btn.onclick = () => choose(i);
+          answers.appendChild(btn);
+        });
+
+        updateTimer();
+
+        timer = setInterval(() => {
+          remaining--;
+          updateTimer();
+          if (remaining <= 0) choose(-1);
+        }, 1000);
+      }
+
+      function updateTimer() {
+        const t = document.getElementById("timer");
+        t.textContent = "⏱ " + remaining + "s";
+        t.classList.toggle("urgent", remaining <= 5);
+      }
+
+      function choose(choice) {
+        if (locked) return;
+        locked = true;
+        clearInterval(timer);
+
+        const q = questions[index];
+        const correct = choice === q.c;
+        const buttons = [...document.getElementById("answers").children];
+
+        buttons.forEach((btn, i) => {
+          btn.disabled = true;
+          if (i === q.c) btn.classList.add("correct");
+          if (i === choice && !correct) btn.classList.add("wrong");
+        });
+
+        let earned = 0;
+
+        if (correct) {
+          right++;
+          earned = 100 + remaining * 10;
+          score += earned;
+        }
+
+        logs.push({ correct, choice });
+
+        document.getElementById("score").textContent = score;
+
+        const feedback = document.getElementById("feedback");
+        feedback.classList.remove("hidden");
+
+        if (correct) {
+          feedback.innerHTML = `<strong>🎉 TO‘G‘RI! +${earned} BALL</strong>${q.e}`;
+        } else if (choice === -1) {
+          feedback.innerHTML = `<strong>⏰ VAQT TUGADI!</strong>
+   To‘g‘ri javob: ${q.a[q.c]}<br>${q.e}`;
+        } else {
+          feedback.innerHTML = `<strong>❌ XATO JAVOB!</strong>
+   To‘g‘ri javob: ${q.a[q.c]}<br>${q.e}`;
+        }
+
+        const next = document.getElementById("next");
+        next.textContent =
+          index === questions.length - 1
+            ? "NATIJANI KO‘RISH 🏆"
+            : "KEYINGI SAVOL →";
+        next.classList.remove("hidden");
+      }
+
+      function nextQuestion() {
+        index++;
+        if (index < questions.length) {
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      }
+
+      function showResult() {
+        document.getElementById("game").classList.add("hidden");
+        document.getElementById("result").classList.remove("hidden");
+
+        document.getElementById("finalscore").textContent = score;
+        document.getElementById("rightcount").textContent = right;
+
+        let message = "";
+
+        if (right === 10) message = "Mukammal! Sen haqiqiy IT bilimdonisan! 🥇";
+        else if (right >= 7)
+          message = "Juda yaxshi! Sen IT sohasida yaxshi bilimga egasan! 🥈";
+        else if (right >= 4)
+          message = "Yaxshi urinish! Yana mashq qilib ko‘r! 🥉";
+        else
+          message = "Harakat qilishda davom et! Bilim mashq bilan oshadi! 💪";
+
+        document.getElementById("message").textContent = message;
+
+        document.getElementById("review").innerHTML =
+          "<h3>📋 JAVOBLAR TAHLILI</h3>" +
+          questions
+            .map(
+              (q, i) => `
+ <div>
+  ${logs[i].correct ? "✅" : "❌"}
+  <b>${i + 1}. ${q.q}</b><br>
+  To‘g‘ri javob: ${q.a[q.c]}<br>
+  <small>${q.e}</small>
+ </div>
+ `,
+            )
+            .join("");
+      }
+
+      function restart() {
+        document.getElementById("result").classList.add("hidden");
+        startQuiz();
+      }
+    </script>
+  </body>
 </html>
